@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAS MIND CARE</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png" />
+  <meta name="description" content="Aas Mind Care offers confidential, evidence-based clinical psychology and therapy led by Dr. Sukhpreet Kaur, Clinical Psychologist and Assistant Professor." />
+  <link rel="canonical" href="https://aasmindcare.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AAS MIND CARE" />
+  <meta property="og:title" content="AAS MIND CARE - Clinical Psychology &amp; Mental Wellness" />
+  <meta property="og:description" content="Confidential, evidence-based therapy and counseling with Dr. Sukhpreet Kaur. Online and in-clinic sessions available." />
+  <meta property="og:url" content="https://aasmindcare.com/" />
+  <meta property="og:image" content="https://aasmindcare.com/assets/aas-logo.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AAS MIND CARE - Clinical Psychology &amp; Mental Wellness" />
+  <meta name="twitter:description" content="Confidential therapy and clinical psychology sessions with Dr. Sukhpreet Kaur." />
+  <meta name="twitter:image" content="https://aasmindcare.com/assets/aas-logo.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "AAS MIND CARE",
+      "url": "https://aasmindcare.com/",
+      "logo": "https://aasmindcare.com/assets/aas-logo.png",
+      "description": "Clinical psychology and mental wellness practice led by Dr. Sukhpreet Kaur.",
+      "employee": {
+        "@type": "Person",
+        "name": "Dr. Sukhpreet Kaur",
+        "jobTitle": "Clinical Psychologist & Assistant Professor"
+      },
+      "openingHours": "Mo-Sa 10:00-18:00",
+      "email": "care@aasmindcare.com"
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Header navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="#home" class="brand">
+        <span class="brand-icon-wrap">
+          <img src="./assets/aas-logo.png" alt="AAS MIND CARE logo" />
+        </span>
+        <span>AAS <span class="accent">MIND CARE</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#mental-health">Mental Health</a></li>
+        <li><a href="#healing">Healing Process</a></li>
+        <li><a href="#doctor">Dr. Sukhpreet</a></li>
+        <li><a href="./games.html">Games</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#book" class="btn btn-primary btn-sm">Book Appointment</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+      <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    </nav>
+
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+      <a href="#home">Home</a>
+      <a href="#about">About Aas Mind Care</a>
+      <a href="#mental-health">Mental Health</a>
+      <a href="#healing">Process of Healing</a>
+      <a href="#doctor">Dr. Sukhpreet Kaur</a>
+      <a href="./games.html">Games</a>
+      <a href="#contact">Contact</a>
+      <a href="#book" class="btn btn-primary btn-sm" style="margin-top:6px;">Book Appointment</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <section class="hero" id="home">
+      <div class="hero-zoom-stage" id="heroZoomStage">
+        <div class="hero-glass-dot" style="width:26px;height:26px;top:16%;left:9%;animation-delay:0s;"></div>
+        <div class="hero-glass-dot" style="width:16px;height:16px;top:28%;right:8%;animation-delay:1.2s;"></div>
+        <div class="hero-glass-dot" style="width:20px;height:20px;bottom:22%;left:13%;animation-delay:2.1s;"></div>
+
+        <!-- Hero heading above 3D brain -->
+        <div class="hero-header hero-header-top hero-anim-title">
+          <h1 class="hero-title">Welcome to <span class="highlight">Aas Mind Care</span></h1>
+          <p class="hero-subtitle">Interactive Clinical Psychology &amp; Mental Wellness</p>
+        </div>
+
+        <div class="hero-stage" id="heroStage">
+          <canvas id="brainCanvas" aria-label="Interactive 360-degree 3D lilac human brain with glowing neurons"></canvas>
+
+          <!-- Feature pills around the brain -->
+          <div class="floating-badge apple-glass hero-pos-tl">
+            <span class="badge-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span>Safe &amp; Confidential</span>
+          </div>
+
+          <div class="floating-badge apple-glass hero-pos-bl">
+            <span class="badge-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+              </svg>
+            </span>
+            <span>Mind-Body Balance</span>
+          </div>
+
+          <div class="floating-badge apple-glass hero-pos-tr">
+            <span class="badge-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </span>
+            <span>Empathetic Care</span>
+          </div>
+
+          <div class="floating-badge apple-glass hero-pos-br">
+            <span class="badge-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0-6 6c0 1.7.7 3.2 1.8 4.3A3.5 3.5 0 0 0 11 19h2a3.5 3.5 0 0 0 3.2-5.7A6 6 0 0 0 18 9a6 6 0 0 0-6-6Z"/>
+                <path d="M12 3v16"/>
+              </svg>
+            </span>
+            <span>Evidence-Based Therapy</span>
+          </div>
+
+          <div class="floating-badge apple-glass hero-pos-ml">
+            <span class="badge-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4l2.5 2.5"/>
+              </svg>
+            </span>
+            <span>Online &amp; In-Clinic</span>
+          </div>
+
+          <div class="floating-badge apple-glass hero-pos-mr">
+            <span class="badge-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+              </svg>
+            </span>
+            <span>1-on-1 Guided Care</span>
+          </div>
+
+          <!-- Interactive 360° hint & reset -->
+          <div class="drag-hint apple-glass-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
+              <polyline points="21 3 21 8 16 8"/>
+            </svg>
+            <span>Drag to rotate 360°</span>
+            <button type="button" id="resetBrainBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="hero-ctas hero-anim-ctas">
+          <a href="#about" class="btn btn-primary">Start Your Journey</a>
+          <button type="button" class="btn btn-glass" id="openMoodModalBtn">Mental Health Self-Check</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section class="section section-white" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy reveal reveal-left">
+            <span class="section-eyebrow">About Aas Mind Care</span>
+            <h2 class="section-heading">Practical, Confidential Support When You Need It</h2>
+            <p>
+              <strong>&ldquo;Aas&rdquo;</strong> means <em>hope</em> in Hindi and Punjabi. At <strong>Aas Mind Care</strong>, the goal is simple: give you a calm, private space to talk openly and work through what is weighing on you.
+            </p>
+            <p>
+              Led by <strong>Dr. Sukhpreet Kaur</strong>, Clinical Psychologist and Assistant Professor, sessions support students, working professionals, couples, and families dealing with anxiety, burnout, low mood, grief, or everyday stress.
+            </p>
+            <div class="about-highlights">
+              <span class="soft-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7656df" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                100% Confidential
+              </span>
+              <span class="soft-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7656df" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Online &amp; In-Clinic
+              </span>
+              <span class="soft-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7656df" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Personalized Plans
+              </span>
+              <span class="soft-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7656df" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Adults, Youth &amp; Families
+              </span>
+            </div>
+          </div>
+
+          <div class="about-cards reveal reveal-right reveal-delay-2">
+            <div class="about-stat-card glass-hover">
+              <div class="about-stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <h3>Safe &amp; Private</h3>
+              <p>Confidential sessions handled with professional care and respect for your privacy.</p>
+            </div>
+
+            <div class="about-stat-card glass-hover">
+              <div class="about-stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v4l3 2"/>
+                </svg>
+              </div>
+              <h3>At Your Own Pace</h3>
+              <p>No rushing or pressure. We move through conversations at a pace that feels comfortable.</p>
+            </div>
+
+            <div class="about-stat-card glass-hover">
+              <div class="about-stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              <h3>Evidence-Based Methods</h3>
+              <p>Grounded in CBT, mindfulness practice, and current clinical psychology research.</p>
+            </div>
+
+            <div class="about-stat-card glass-hover">
+              <div class="about-stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
+              </div>
+              <h3>Practical Support</h3>
+              <p>Everyday tools for mood, sleep, relationships, and handling stressful weeks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mental health section -->
+    <section class="section section-lavender-soft" id="mental-health">
+      <div class="container">
+        <div class="mental-grid">
+          <div class="mental-copy reveal reveal-left">
+            <span class="section-eyebrow">Mental Wellness</span>
+            <h2 class="section-heading">Understanding Mental Health&nbsp;&ndash;<br />A Guided Journey</h2>
+            <p>
+              Mental health affects how we think, sleep, focus, and show up for the people around us. Just like physical health, it pays off to check in early rather than waiting until things feel unbearable.
+            </p>
+            <p>
+              Whether you are dealing with persistent worry, burnout, mood dips, grief, or just want clearer self-awareness, noticing those signals is a practical first step.
+            </p>
+            <div class="mental-points">
+              <div class="mental-point">
+                <span class="dot">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Spot spiraling thoughts early and settle your stress response.</span>
+              </div>
+              <div class="mental-point">
+                <span class="dot">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Build realistic coping habits you can actually use during busy days.</span>
+              </div>
+              <div class="mental-point">
+                <span class="dot">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Communicate more clearly and maintain healthier boundaries.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mental-visual reveal reveal-right reveal-delay-2">
+            <img
+              src="./assets/mental-health-meditation.png"
+              alt="Peaceful meditating figure inside a translucent lavender glass bubble"
+              class="mental-img"
+            />
+            <div class="mental-badge b1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c2 4 6 6 6 10a6 6 0 1 1-12 0c0-4 4-6 6-10Z"/>
+              </svg>
+              <span>Mindfulness</span>
+            </div>
+            <div class="mental-badge b2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Emotional<br />Resilience</span>
+            </div>
+            <div class="mental-badge b3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18"/>
+                <path d="M5 7h14"/>
+                <path d="M6 12l-2 4h4l-2-4Z"/>
+                <path d="M18 12l-2 4h4l-2-4Z"/>
+              </svg>
+              <span>Inner Balance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process of healing section -->
+    <section class="section section-lavender" id="healing">
+      <div class="container">
+        <div class="section-heading-center reveal">
+          <h2 class="section-heading">The Process of Healing</h2>
+        </div>
+        <p class="process-sub reveal">
+          Therapy follows four straightforward stages so you always know what to expect next.
+        </p>
+
+        <div class="process-grid">
+          <!-- Card 1: Puzzle -->
+          <article class="process-card glass-hover reveal reveal-zoom reveal-delay-1">
+            <span class="process-step-num">Step 01</span>
+            <div class="process-img-wrap">
+              <img src="./assets/process-puzzle.png" alt="Interlocking lavender 3D puzzle pieces" />
+            </div>
+            <h3>Understanding &amp; Discovery (CBT)</h3>
+            <p>We talk through what has been bothering you, spot recurring triggers, and map out unhelpful thought patterns.</p>
+            <button type="button" class="btn-card-outline" data-step="1">Learn More &rarr;</button>
+          </article>
+
+          <!-- Card 2: Lighthouse -->
+          <article class="process-card glass-hover reveal reveal-zoom reveal-delay-2">
+            <span class="process-step-num">Step 02</span>
+            <div class="process-img-wrap">
+              <img src="./assets/process-lighthouse.png" alt="Lavender 3D lighthouse beside calm zen stones" />
+            </div>
+            <h3>Personalized Care Plan</h3>
+            <p>Get a clear plan tailored around anxiety, low mood, work stress, or sleep difficulties.</p>
+            <button type="button" class="btn-card-outline" data-step="2">Learn More &rarr;</button>
+          </article>
+
+          <!-- Card 3: Hourglass -->
+          <article class="process-card glass-hover reveal reveal-zoom reveal-delay-3">
+            <span class="process-step-num">Step 03</span>
+            <div class="process-img-wrap">
+              <img src="./assets/process-hourglass.png" alt="Crystal lavender 3D hourglass" />
+            </div>
+            <h3>Guided Therapy Sessions</h3>
+            <p>Work through difficult feelings step by step with practical grounding and coping techniques.</p>
+            <button type="button" class="btn-card-outline" data-step="3">Learn More &rarr;</button>
+          </article>
+
+          <!-- Card 4: Rings & Hearts -->
+          <article class="process-card glass-hover reveal reveal-zoom reveal-delay-4">
+            <span class="process-step-num">Step 04</span>
+            <div class="process-img-wrap">
+              <img src="./assets/process-rings.png" alt="Interlocking pearl lavender 3D rings with floating hearts" />
+            </div>
+            <h3>Lasting Growth &amp; Balance</h3>
+            <p>Carry healthier boundaries, steadier confidence, and better relationships into daily life.</p>
+            <button type="button" class="btn-card-outline" data-step="4">Learn More &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor profile section -->
+    <section class="section section-white" id="doctor">
+      <div class="container">
+        <div class="section-heading-center reveal">
+          <h2 class="section-heading">Meet Our Lead Clinical Psychologist</h2>
+        </div>
+
+        <div class="doctor-grid">
+          <div class="doctor-visual reveal reveal-left">
+            <div class="doctor-frame">
+              <img src="./assets/dr-sukhpreet-kaur.jpg" alt="Dr. Sukhpreet Kaur, Clinical Psychologist and Assistant Professor" />
+            </div>
+
+            <div class="doc-badge d1">
+              <span class="mini-ico">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+              </span>
+              <span>Clinical Psychologist</span>
+            </div>
+            <div class="doc-badge d2">
+              <span class="mini-ico">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span>Compassionate Care</span>
+            </div>
+            <div class="doc-badge d3">
+              <span class="mini-ico">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <span>Assistant Professor</span>
+            </div>
+            <div class="doc-badge d4">
+              <span class="mini-ico">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Evidence-Based</span>
+            </div>
+          </div>
+
+          <div class="doctor-info reveal reveal-right reveal-delay-2">
+            <h3>Dr. Sukhpreet Kaur</h3>
+            <div class="doctor-role">Clinical Psychologist &amp; Assistant Professor</div>
+            <p class="doctor-bio">
+              Guided by her motto, <em>&ldquo;Listen, Support, Empower,&rdquo;</em> Dr. Sukhpreet Kaur combines clinical practice with university teaching as an Assistant Professor of Psychology.
+            </p>
+            <p class="doctor-bio">
+              She works with clients on anxiety, low mood, stress management, emotional regulation, self-esteem, and relationship concerns in a straightforward, supportive setting.
+            </p>
+
+            <div class="doctor-ctas">
+              <button type="button" class="btn btn-primary" id="openBioModalBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Read Bio
+              </button>
+              <button type="button" class="btn btn-glass" id="openWelcomeModalBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Welcome Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation booking section -->
+    <section class="section section-lavender" id="book">
+      <div class="container">
+        <div class="section-heading-center reveal">
+          <h2 class="section-heading">Book Your Consultation Session</h2>
+        </div>
+
+        <div class="booking-card glass-hover reveal reveal-zoom reveal-delay-1">
+          <div class="booking-clock-float" aria-hidden="true">
+            <img src="./assets/clock-3d.png" alt="" />
+          </div>
+
+          <!-- Left: Interactive Spiral-Bound Lavender Calendar -->
+          <div class="cal-shell" aria-label="Consultation date picker">
+            <div class="cal-rings" aria-hidden="true">
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+            </div>
+
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" id="calPrev" aria-label="Previous month">&lsaquo;</button>
+              <span id="calMonthLabel">December 2026</span>
+              <button type="button" class="cal-nav-btn" id="calNext" aria-label="Next month">&rsaquo;</button>
+            </div>
+
+            <div class="cal-weekdays">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="cal-days" id="calDays"></div>
+          </div>
+
+          <!-- Right: Time Slots, Session Mode, Doctor Info & Confirm -->
+          <div class="booking-right">
+            <h3>Interactive time slots:</h3>
+            <div class="slot-grid" id="slotGrid">
+              <button type="button" class="slot-btn active" data-slot="10:00 AM">10:00 AM</button>
+              <button type="button" class="slot-btn" data-slot="11:30 AM">11:30 AM</button>
+              <button type="button" class="slot-btn" data-slot="02:30 PM">02:30 PM</button>
+              <button type="button" class="slot-btn" data-slot="04:00 PM">04:00 PM</button>
+            </div>
+
+            <div class="session-modes" id="sessionModes">
+              <button type="button" class="mode-btn active" data-mode="Online Video Session">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/></svg>
+                Online Video Session
+              </button>
+              <button type="button" class="mode-btn" data-mode="In-Clinic Visit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                In-Clinic Visit
+              </button>
+            </div>
+
+            <div class="booking-doctor-mini">
+              <img src="./assets/dr-sukhpreet-kaur.jpg" alt="Dr. Sukhpreet Kaur" />
+              <div>
+                <strong>Dr. Sukhpreet Kaur</strong>
+                <span>Clinical Psychologist &amp; Assistant Professor</span>
+              </div>
+            </div>
+
+            <div class="booking-summary-line" id="bookingSummaryLine">
+              Selected: <b id="sumDate">Dec 21, 2026</b> &middot; <b id="sumTime">10:00 AM</b> &middot; <b id="sumMode">Online Video Session</b>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-confirm-full" id="confirmBookingBtn">
+              Confirm &amp; Schedule Appointment
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ section -->
+    <section class="section section-white" id="faq">
+      <div class="container">
+        <div class="section-heading-center reveal">
+          <h2 class="section-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-wrap reveal reveal-delay-1">
+          <img src="./assets/faq-qmarks.png" alt="" aria-hidden="true" class="faq-qmark left" />
+          <img src="./assets/faq-qmarks.png" alt="" aria-hidden="true" class="faq-qmark right" />
+
+          <div class="faq-item reveal reveal-left">
+            <button type="button" class="faq-trigger">
+              <span>What happens during the first consultation?</span>
+              <span class="faq-chevron">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Your first session is an easy, unhurried conversation. Dr. Sukhpreet listens to what brought you in, asks a few background questions, answers anything you want to know about therapy, and suggests a practical next step.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-right">
+            <button type="button" class="faq-trigger">
+              <span>How long does therapy take?</span>
+              <span class="faq-chevron">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Sessions usually run 45 to 50 minutes. How long therapy continues depends on your goals. Some people feel noticeably better within 6 to 10 sessions, while others prefer longer support.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-left">
+            <button type="button" class="faq-trigger">
+              <span>Are the sessions confidential?</span>
+              <span class="faq-chevron">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Yes. Both online and in-clinic sessions follow standard clinical psychology confidentiality rules, so what you share stays private.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-right">
+            <button type="button" class="faq-trigger">
+              <span>Can I switch between online and in-clinic sessions?</span>
+              <span class="faq-chevron">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Absolutely. You can seamlessly alternate between secure video consultations from home and in-clinic visits depending on your schedule, travel, or personal preference.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-left">
+            <button type="button" class="faq-trigger">
+              <span>How can I book or reschedule an appointment?</span>
+              <span class="faq-chevron">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Simply pick a preferred date, time slot, and session format in the booking calendar above, or reach out using the &ldquo;We Are Here to Listen&rdquo; form below. Rescheduling is easy with 24 hours&rsquo; prior notice.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-right">
+            <button type="button" class="faq-trigger">
+              <span>Who do you support at Aas Mind Care?</span>
+              <span class="faq-chevron">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                We support university students, young adults, working professionals, couples, and families navigating anxiety, persistent stress, burnout, relationship concerns, low mood, grief, self-esteem challenges, or personal growth.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-left">
+            <button type="button" class="faq-trigger">
+              <span>Which therapeutic approaches are used?</span>
+              <span class="faq-chevron">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Therapy is always personalized and blends evidence-based approaches such as Cognitive Behavioral Therapy (CBT), mindfulness-based stress reduction, emotional regulation training, and compassionate person-centered counseling.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section and footer -->
+    <div class="contact-footer-zone" id="contact">
+      <div class="container">
+        <div class="contact-card glass-hover reveal reveal-zoom">
+          <div class="contact-left">
+            <h2>We Are Here to Listen</h2>
+            <p>Have a question about sessions or availability? Send us a note and we will get back to you.</p>
+            <img
+              src="./assets/contact-icons.png"
+              alt="3D lavender envelope, phone, and location icons"
+              class="contact-icons-img"
+            />
+            <div class="contact-details-row">
+              <span>care@aasmindcare.com</span>
+              <span>Online &amp; In-Clinic</span>
+              <span>Mon&ndash;Sat, 10 AM&ndash;6 PM</span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="contact-row-2">
+              <input type="email" class="form-input" id="contactEmail" placeholder="Email" required />
+              <input type="text" class="form-input" id="contactName" placeholder="Full Name" required />
+            </div>
+            <textarea class="form-input" id="contactMessage" placeholder="Share a brief message..." required></textarea>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Horizontal client testimonials marquee -->
+        <div class="testimonials-band" aria-label="Client reflections">
+          <p class="testimonials-label">CLIENT REVIEWS &middot; NAMES CHANGED FOR PRIVACY</p>
+          <div class="testimonials-viewport">
+            <div class="testimonials-track">
+              <article class="testimonial-card">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;For the first time I felt listened to without being judged. My anxiety is much easier to handle now.&rdquo;</p>
+                <span>&mdash; Ananya S. &middot; Online Sessions</span>
+              </article>
+              <article class="testimonial-card">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;Dr. Sukhpreet explains things clearly and calmly. I always leave our sessions with something practical to try.&rdquo;</p>
+                <span>&mdash; Rohan M. &middot; Work Stress</span>
+              </article>
+              <article class="testimonial-card">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;A very comfortable, private space. The CBT exercises helped me stop overthinking late at night.&rdquo;</p>
+                <span>&mdash; Simran K. &middot; College Student</span>
+              </article>
+              <article class="testimonial-card">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;Patient, honest, and easy to talk to. Therapy helped me set clearer boundaries at work and home.&rdquo;</p>
+                <span>&mdash; Vikram T. &middot; Working Professional</span>
+              </article>
+              <article class="testimonial-card">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;I put off booking therapy for years. The first conversation felt relaxed and reassuring right away.&rdquo;</p>
+                <span>&mdash; Mehak P. &middot; In-Clinic Visit</span>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;For the first time I felt listened to without being judged. My anxiety is much easier to handle now.&rdquo;</p>
+                <span>&mdash; Ananya S. &middot; Online Sessions</span>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;Dr. Sukhpreet explains things clearly and calmly. I always leave our sessions with something practical to try.&rdquo;</p>
+                <span>&mdash; Rohan M. &middot; Work Stress</span>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;A very comfortable, private space. The CBT exercises helped me stop overthinking late at night.&rdquo;</p>
+                <span>&mdash; Simran K. &middot; College Student</span>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;Patient, honest, and easy to talk to. Therapy helped me set clearer boundaries at work and home.&rdquo;</p>
+                <span>&mdash; Vikram T. &middot; Working Professional</span>
+              </article>
+              <article class="testimonial-card" aria-hidden="true">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;I put off booking therapy for years. The first conversation felt relaxed and reassuring right away.&rdquo;</p>
+                <span>&mdash; Mehak P. &middot; In-Clinic Visit</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-top">
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#mental-health">Mental Health</a></li>
+              <li><a href="#healing">Healing Process</a></li>
+              <li><a href="#doctor">Dr. Sukhpreet</a></li>
+              <li><a href="./games.html">Games</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="footer-right">
+              <a href="#contact" class="social-btn" aria-label="Instagram">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              </a>
+              <a href="#contact" class="social-btn" aria-label="Email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><polyline points="2 7 12 13 22 7"/></svg>
+              </a>
+              <a href="#book" class="social-btn" aria-label="Book Session">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </a>
+              <span class="trust-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                Confidential Care
+              </span>
+            </div>
+          </div>
+
+          <p class="footer-bottom">&copy; 2026 Aas Mind Care. All rights reserved. Guided by Dr. Sukhpreet Kaur, Clinical Psychologist.</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="moodModal" role="dialog" aria-modal="true" aria-labelledby="moodModalTitle">
+    <div class="modal-card" style="max-width:560px;">
+      <button type="button" class="modal-close" data-close="moodModal" aria-label="Close">&times;</button>
+      <span class="section-eyebrow">Quick Self-Check</span>
+      <h3 id="moodModalTitle">Mental Health Self-Checks</h3>
+      <p class="disclaimer-note">For self-reflection only. This is <strong>not a medical diagnosis</strong>. Speak with a qualified professional for personal guidance.</p>
+
+      <div class="selfcheck-tabs" role="tablist">
+        <button type="button" class="sc-tab active" data-tab="mood">Mood</button>
+        <button type="button" class="sc-tab" data-tab="gad2">Anxiety (GAD-2)</button>
+        <button type="button" class="sc-tab" data-tab="phq2">Low Mood (PHQ-2)</button>
+        <button type="button" class="sc-tab" data-tab="burnout">Burnout</button>
+      </div>
+
+      <!-- Tab 1: Quick Mood -->
+      <div class="sc-panel active" id="panel-mood">
+        <p style="font-size:0.88rem;margin-bottom:8px;">How has your mind been feeling today?</p>
+        <div class="mood-options">
+          <button type="button" class="mood-opt" data-mood="calm"><span class="emoji">😌</span><span>Calm</span></button>
+          <button type="button" class="mood-opt" data-mood="hopeful"><span class="emoji">🙂</span><span>Hopeful</span></button>
+          <button type="button" class="mood-opt" data-mood="tired"><span class="emoji">😮‍💨</span><span>Tired</span></button>
+          <button type="button" class="mood-opt" data-mood="anxious"><span class="emoji">😟</span><span>Anxious</span></button>
+          <button type="button" class="mood-opt" data-mood="overwhelmed"><span class="emoji">🌧️</span><span>Heavy</span></button>
+        </div>
+        <div class="mood-result-box" id="moodResultBox"></div>
+      </div>
+
+      <!-- Tab 2: GAD-2 Anxiety Reflection -->
+      <div class="sc-panel" id="panel-gad2">
+        <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">Over the last 2 weeks, how often have you been bothered by:</p>
+        <div class="screening-item" data-group="gad2" data-q="0">
+          <div class="sq">1. Feeling nervous, anxious, or on edge?</div>
+          <div class="scale-btns">
+            <button type="button" data-val="0">Not at all</button>
+            <button type="button" data-val="1">Several days</button>
+            <button type="button" data-val="2">More than half</button>
+            <button type="button" data-val="3">Nearly daily</button>
+          </div>
+        </div>
+        <div class="screening-item" data-group="gad2" data-q="1">
+          <div class="sq">2. Not being able to stop or control worrying?</div>
+          <div class="scale-btns">
+            <button type="button" data-val="0">Not at all</button>
+            <button type="button" data-val="1">Several days</button>
+            <button type="button" data-val="2">More than half</button>
+            <button type="button" data-val="3">Nearly daily</button>
+          </div>
+        </div>
+        <div class="mood-result-box" id="gad2ResultBox"></div>
+      </div>
+
+      <!-- Tab 3: PHQ-2 Low-Mood Reflection -->
+      <div class="sc-panel" id="panel-phq2">
+        <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">Over the last 2 weeks, how often have you been bothered by:</p>
+        <div class="screening-item" data-group="phq2" data-q="0">
+          <div class="sq">1. Little interest or pleasure in doing things?</div>
+          <div class="scale-btns">
+            <button type="button" data-val="0">Not at all</button>
+            <button type="button" data-val="1">Several days</button>
+            <button type="button" data-val="2">More than half</button>
+            <button type="button" data-val="3">Nearly daily</button>
+          </div>
+        </div>
+        <div class="screening-item" data-group="phq2" data-q="1">
+          <div class="sq">2. Feeling down, low, or hopeless?</div>
+          <div class="scale-btns">
+            <button type="button" data-val="0">Not at all</button>
+            <button type="button" data-val="1">Several days</button>
+            <button type="button" data-val="2">More than half</button>
+            <button type="button" data-val="3">Nearly daily</button>
+          </div>
+        </div>
+        <div class="mood-result-box" id="phq2ResultBox"></div>
+      </div>
+
+      <!-- Tab 4: Stress & Burnout Reflection -->
+      <div class="sc-panel" id="panel-burnout">
+        <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">Recently, how often have you noticed:</p>
+        <div class="screening-item" data-group="burnout" data-q="0">
+          <div class="sq">1. Feeling emotionally drained even after resting?</div>
+          <div class="scale-btns">
+            <button type="button" data-val="0">Rarely</button>
+            <button type="button" data-val="1">Sometimes</button>
+            <button type="button" data-val="2">Often</button>
+            <button type="button" data-val="3">Almost always</button>
+          </div>
+        </div>
+        <div class="screening-item" data-group="burnout" data-q="1">
+          <div class="sq">2. Struggling to focus or feeling detached from daily tasks?</div>
+          <div class="scale-btns">
+            <button type="button" data-val="0">Rarely</button>
+            <button type="button" data-val="1">Sometimes</button>
+            <button type="button" data-val="2">Often</button>
+            <button type="button" data-val="3">Almost always</button>
+          </div>
+        </div>
+        <div class="screening-item" data-group="burnout" data-q="2">
+          <div class="sq">3. Feeling guilty or tense whenever you try to pause?</div>
+          <div class="scale-btns">
+            <button type="button" data-val="0">Rarely</button>
+            <button type="button" data-val="1">Sometimes</button>
+            <button type="button" data-val="2">Often</button>
+            <button type="button" data-val="3">Almost always</button>
+          </div>
+        </div>
+        <div class="mood-result-box" id="burnoutResultBox"></div>
+      </div>
+
+      <a href="#book" class="btn btn-primary" style="width:100%;margin-top:8px;" data-close="moodModal">Talk with Dr. Sukhpreet Kaur</a>
+    </div>
+  </div>
+
+  <!-- Healing Process Detail Modal -->
+  <div class="modal-backdrop" id="stepModal" role="dialog" aria-modal="true" aria-labelledby="stepModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="stepModal" aria-label="Close">&times;</button>
+      <span class="section-eyebrow" id="stepModalTag">Step 01</span>
+      <h3 id="stepModalTitle">Understanding &amp; Discovery</h3>
+      <p id="stepModalBody"></p>
+      <ul id="stepModalList" style="padding-left:18px;margin-bottom:18px;font-size:0.89rem;color:var(--ink-body);display:grid;gap:6px;"></ul>
+      <a href="#book" class="btn btn-primary" style="width:100%;" data-close="stepModal">Begin This Step &rarr; Book Consultation</a>
+    </div>
+  </div>
+
+  <!-- Doctor Bio Modal -->
+  <div class="modal-backdrop" id="bioModal" role="dialog" aria-modal="true" aria-labelledby="bioModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="bioModal" aria-label="Close">&times;</button>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+        <img src="./assets/dr-sukhpreet-kaur.jpg" alt="Dr. Sukhpreet Kaur" style="width:64px;height:64px;border-radius:16px;object-fit:cover;object-position:center top;" />
+        <div>
+          <h3 id="bioModalTitle" style="margin-bottom:2px;padding-right:28px;">Dr. Sukhpreet Kaur</h3>
+          <div style="font-size:0.82rem;font-weight:600;color:var(--purple-600);">Clinical Psychologist &amp; Assistant Professor</div>
+        </div>
+      </div>
+      <p>Dr. Sukhpreet Kaur is a Clinical Psychologist and Assistant Professor at Aas Mind Care. Her focus is making therapy approachable, honest, and grounded in proven clinical methods.</p>
+      <p>She works with clients on anxiety, low mood, burnout, relationship issues, trauma, and personal growth, following her simple principle: <em>&ldquo;Listen, Support, Empower.&rdquo;</em></p>
+      <a href="#book" class="btn btn-primary" style="width:100%;" data-close="bioModal">Schedule a Session</a>
+    </div>
+  </div>
+
+  <!-- Welcome Message Modal -->
+  <div class="modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="welcomeModal" aria-label="Close">&times;</button>
+      <span class="section-eyebrow">A Note From Dr. Sukhpreet</span>
+      <h3 id="welcomeModalTitle">You Don&rsquo;t Have to Carry It Alone</h3>
+      <p>&ldquo;Welcome to Aas Mind Care. Asking for support takes honesty, not perfection. Whether things feel stressful right now or you just want a private place to sort through your thoughts, you are always welcome here.&rdquo;</p>
+      <p style="font-weight:700;color:var(--purple-600);">&mdash; Dr. Sukhpreet Kaur, Clinical Psychologist</p>
+      <a href="#book" class="btn btn-primary" style="width:100%;" data-close="welcomeModal">Book Your First Conversation</a>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="bookingModal" aria-label="Close">&times;</button>
+      <span class="section-eyebrow">Confirm Appointment</span>
+      <h3 id="bookingModalTitle">Complete Your Request</h3>
+      <p id="bookingModalSummary"></p>
+      <form id="bookingConfirmForm" style="display:grid;gap:11px;">
+        <input type="text" class="form-input" id="patientName" placeholder="Your Full Name" required />
+        <input type="email" class="form-input" id="patientEmail" placeholder="Your Email Address" required />
+        <input type="tel" class="form-input" id="patientPhone" placeholder="Phone / WhatsApp Number" required />
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Confirm Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

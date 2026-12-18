@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAS MIND CARE</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png" />
+  <meta name="description" content="Explore calming brain games, iridescent soap bubbles, box breathing, and readable mental health guides in the Aas Mind Care Library." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AAS MIND CARE" />
+  <meta property="og:title" content="AAS MIND CARE - Mind Games &amp; Reading Shelf" />
+  <meta property="og:description" content="Calming interactive games and mental health books curated by Aas Mind Care." />
+  <meta property="og:image" content="https://aasmindcare.com/assets/aas-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .lib-hero {
+      padding: 122px 0 28px;
+      text-align: center;
+    }
+    .lib-section {
+      max-width: 1080px;
+      margin: 0 auto 54px;
+      padding: 0 20px;
+    }
+    .shelf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .shelf-header h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .shelf-header span {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Glass Library Shelf Container */
+    .library-shelf {
+      position: relative;
+      padding: 28px 26px 34px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.54) 0%, rgba(238, 230, 255, 0.36) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 20px 46px -20px rgba(74, 52, 148, 0.22),
+        0 2px 0 rgba(255, 255, 255, 0.90) inset;
+    }
+    /* Crisp frosted glass shelf ledge running under the icons/books */
+    .shelf-ledge {
+      height: 14px;
+      margin: 22px -6px -14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(202, 184, 248, 0.68) 60%, rgba(164, 140, 232, 0.45) 100%);
+      box-shadow: 0 10px 22px -8px rgba(82, 58, 168, 0.36);
+    }
+
+    /* Row 1: Compact Icon Tiles for Games */
+    .icon-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+    .game-icon-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px 6px;
+      border-radius: 20px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .game-icon-tile:hover {
+      transform: translateY(-10px) scale(1.06);
+    }
+    .app-icon-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.15rem;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 212, 255, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 26px -10px rgba(96, 68, 198, 0.30),
+        0 2px 0 rgba(255, 255, 255, 0.95) inset;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-icon-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.60) 0%, transparent 100%);
+    }
+    .game-icon-tile strong {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      text-align: center;
+      line-height: 1.25;
+    }
+    .game-icon-tile span.sub {
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      margin-top: -6px;
+    }
+
+    /* Row 2: Rich Illustrated 3D Front Book Covers Standing on Shelf */
+    .book-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      align-items: end;
+    }
+    .book-cover-btn {
+      position: relative;
+      height: 222px;
+      border-radius: 5px 12px 12px 5px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      color: #ffffff;
+      overflow: hidden;
+      background: #7354d8;
+      box-shadow:
+        4px 0 0 #f6f2ff,
+        6px 0 0 rgba(130, 106, 210, 0.25),
+        10px 18px 30px -12px rgba(62, 42, 138, 0.44);
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.34s ease;
+    }
+    /* Crisp illustrated SVG background fills the entire front cover */
+    .book-cover-btn svg.bk-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+    /* Spine crease & glossy top sheen */
+    .book-cover-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(28, 16, 68, 0.32), rgba(255, 255, 255, 0.16) 55%, rgba(28, 16, 68, 0.08));
+      z-index: 2;
+      pointer-events: none;
+    }
+    .book-cover-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, transparent 45%, rgba(28, 14, 68, 0.18) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .book-cover-meta {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 16px 12px 14px 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-cover-btn:hover {
+      transform: translateY(-16px) rotate(-1.6deg) scale(1.05);
+      box-shadow:
+        4px 0 0 #f6f2ff,
+        6px 0 0 rgba(130, 106, 210, 0.28),
+        14px 26px 38px -12px rgba(62, 42, 138, 0.54);
+    }
+    .book-cover-btn .bk-title {
+      font-size: 0.90rem;
+      font-weight: 800;
+      line-height: 1.22;
+      text-shadow: 0 2px 10px rgba(32, 18, 76, 0.42);
+    }
+    .book-cover-btn .bk-author {
+      font-size: 0.62rem;
+      font-weight: 600;
+      opacity: 0.90;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+    .book-cover-btn .bk-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+
+    /* Pop-Up Modal Staging for Games & Books */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 22, 70, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .popup-backdrop.open { display: flex; }
+    .popup-card {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 238, 255, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 28px;
+      padding: 28px 26px 26px;
+      box-shadow: 0 34px 80px -20px rgba(32, 22, 70, 0.48);
+      animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .popup-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(138, 110, 230, 0.32);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .popup-close:hover {
+      background: var(--bg-lavender-pale);
+      transform: rotate(90deg);
+    }
+
+    /* Game 1: Box Breathing */
+    .breath-stage {
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 18px;
+    }
+    .breath-orb {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #c8b2fb 45%, #7b58e0 100%);
+      box-shadow: 0 18px 42px -10px rgba(123, 88, 224, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 3.8s ease-in-out;
+    }
+    .breath-orb.expand { transform: scale(1.66); }
+
+    /* Game 2: REALISTIC Iridescent Soap Bubbles with Pop Burst Animation! */
+    .soap-arena {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.72), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(196, 222, 255, 0.55), transparent 50%),
+        linear-gradient(180deg, #ede5ff 0%, #dfe7ff 55%, #f0e6ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      overflow: hidden;
+      margin: 12px 0 16px;
+      user-select: none;
+    }
+    .soap-bubble {
+      position: absolute;
+      border-radius: 50%;
+      cursor: pointer;
+      /* Realistic iridescent thin-film soap bubble shader using layered radial + conic gradients */
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.25) 14%, transparent 28%),
+        radial-gradient(circle at 72% 76%, rgba(186, 255, 240, 0.55) 0%, rgba(255, 192, 246, 0.35) 35%, transparent 62%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, rgba(168, 200, 255, 0.22) 64%, rgba(226, 152, 255, 0.52) 86%, rgba(140, 232, 255, 0.72) 100%);
+      box-shadow:
+        0 0 14px rgba(176, 198, 255, 0.55) inset,
+        0 8px 20px -8px rgba(102, 74, 186, 0.24),
+        0 0 1px rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      animation: soapWobble 3.4s ease-in-out infinite;
+    }
+    /* Crisp secondary specular crescent inside every soap bubble */
+    .soap-bubble::after {
+      content: '';
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 26%;
+      height: 16%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      transform: rotate(-32deg);
+    }
+    @keyframes soapWobble {
+      0%, 100% { border-radius: 50% 48% 52% 49% / 49% 52% 48% 51%; }
+      50% { border-radius: 47% 53% 49% 51% / 52% 48% 53% 47%; }
+    }
+    /* Burst ring + flying soap droplets on pop! */
+    .pop-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 12px rgba(206, 174, 255, 0.8);
+      pointer-events: none;
+      animation: popRingAnim 0.42s ease-out forwards;
+    }
+    @keyframes popRingAnim {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+    }
+    .pop-droplet {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #cbb2ff);
+      pointer-events: none;
+      animation: dropletBurst 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes dropletBurst {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
+    }
+
+    /* Game 3: Memory Match */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .mem-tile {
+      height: 66px;
+      border-radius: 16px;
+      border: 1px solid rgba(154, 138, 224, 0.34);
+      background: #ffffff;
+      font-size: 1.55rem;
+      cursor: pointer;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .mem-tile.flipped, .mem-tile.matched {
+      background: linear-gradient(135deg, #efe8ff, #d4c3fc);
+      transform: scale(1.04);
+    }
+    .mem-tile.matched { opacity: 0.68; }
+
+    /* Game 4: Grounding 5-4-3-2-1 */
+    .ground-list { display: grid; gap: 10px; margin: 14px 0; }
+    .ground-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 14px;
+      background: #ffffff; border: 1px solid rgba(154, 138, 224, 0.28);
+      cursor: pointer; font-size: 0.9rem; color: var(--ink-heading);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ground-item.done { background: #ede6ff; border-color: var(--purple-500); text-decoration: line-through; opacity: 0.78; }
+
+    /* Game 5: Gratitude Jar */
+    .jar-box {
+      min-height: 120px; border-radius: 20px; padding: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(232,222,255,0.7));
+      border: 1.5px solid rgba(255,255,255,0.92);
+      display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-end;
+      margin: 12px 0;
+    }
+    .jar-note {
+      background: #ffffff; padding: 6px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; color: var(--ink-heading);
+      box-shadow: 0 6px 14px -6px rgba(108, 78, 210, 0.28);
+      animation: modalPop 0.3s ease;
+    }
+
+    /* Game 6: Color Sequence */
+    .color-pads {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 18px;
+    }
+    .color-pad {
+      height: 82px; border-radius: 18px; border: 2px solid rgba(255,255,255,0.85);
+      cursor: pointer; transition: transform 0.16s ease, filter 0.16s ease;
+      box-shadow: 0 12px 24px -10px rgba(80, 56, 160, 0.28);
+    }
+    .color-pad.glow { transform: scale(1.05); filter: brightness(1.22); }
+
+    /* Book Reader Typography */
+    .reader-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .chap-pill {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid rgba(154,138,224,0.34); background: #ffffff; color: var(--ink-heading); cursor: pointer;
+    }
+    .chap-pill.active { background: linear-gradient(135deg, #9a7ef0, #704fd8); color: #ffffff; border-color: transparent; }
+    .reader-body {
+      background: #ffffff; border-radius: 18px; padding: 20px 22px;
+      border: 1px solid rgba(164, 148, 226, 0.24);
+      font-size: 0.94rem; line-height: 1.76; color: var(--ink-body);
+    }
+    .reader-body h4 { color: var(--ink-primary); margin-bottom: 8px; font-size: 1.04rem; }
+    .reader-tip {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: #f3eeff; color: var(--ink-heading); font-size: 0.86rem; font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .icon-shelf-grid, .book-shelf-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .icon-shelf-grid, .book-shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .library-shelf { padding: 20px 14px 26px; }
+      .book-cover-btn { height: 156px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="./index.html#home" class="brand">
+        <span class="brand-icon-wrap">
+          <img src="./assets/aas-logo.png" alt="AAS MIND CARE logo" />
+        </span>
+        <span>AAS <span class="accent">MIND CARE</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="./index.html#home">Home</a></li>
+        <li><a href="./index.html#about">About</a></li>
+        <li><a href="./index.html#mental-health">Mental Health</a></li>
+        <li><a href="./index.html#healing">Healing Process</a></li>
+        <li><a href="./index.html#doctor">Dr. Sukhpreet</a></li>
+        <li><a href="./games.html" class="active">Games</a></li>
+        <li><a href="./index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="./index.html#book" class="btn btn-primary btn-sm">Book Appointment</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+      <a href="./index.html#home">Home</a>
+      <a href="./index.html#about">About</a>
+      <a href="./index.html#mental-health">Mental Health</a>
+      <a href="./index.html#healing">Healing Process</a>
+      <a href="./index.html#doctor">Dr. Sukhpreet</a>
+      <a href="./games.html">Games &amp; Library</a>
+      <a href="./index.html#contact">Contact</a>
+      <a href="./index.html#book" class="btn btn-primary btn-sm" style="margin-top:6px;">Book Appointment</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="lib-hero">
+      <div class="container">
+        <span class="section-eyebrow">Aas Mind Care Library</span>
+        <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.1rem);">Mind Games &amp; <span class="highlight">Wellness Shelf</span></h1>
+        <p class="hero-subtitle" style="max-width:600px;margin:10px auto 0;">
+          Tap any calming game icon or pick a mental health book from the shelf to open it right here.
+        </p>
+      </div>
+    </section>
+
+    <!-- SHELF 1: CALMING BRAIN GAMES -->
+    <div class="lib-section">
+      <div class="shelf-header">
+        <h2>🎮 Calming Mind Games</h2>
+        <span>Click an icon to open</span>
+      </div>
+      <div class="library-shelf">
+        <div class="icon-shelf-grid">
+          <button type="button" class="game-icon-tile" data-game="bubbles">
+            <div class="app-icon-box">🫧</div>
+            <strong>Soap Bubbles</strong>
+            <span class="sub">Pop &amp; unwind</span>
+          </button>
+          <button type="button" class="game-icon-tile" data-game="breathing">
+            <div class="app-icon-box">🫁</div>
+            <strong>Box Breathing</strong>
+            <span class="sub">4-4-4-4 calm</span>
+          </button>
+          <button type="button" class="game-icon-tile" data-game="memory">
+            <div class="app-icon-box">🧩</div>
+            <strong>Memory Match</strong>
+            <span class="sub">Gentle focus</span>
+          </button>
+          <button type="button" class="game-icon-tile" data-game="grounding">
+            <div class="app-icon-box">🌿</div>
+            <strong>5-4-3-2-1 Calm</strong>
+            <span class="sub">Grounding</span>
+          </button>
+          <button type="button" class="game-icon-tile" data-game="gratitude">
+            <div class="app-icon-box">✨</div>
+            <strong>Gratitude Jar</strong>
+            <span class="sub">Daily joy note</span>
+          </button>
+          <button type="button" class="game-icon-tile" data-game="colorflow">
+            <div class="app-icon-box">🎨</div>
+            <strong>Color Flow</strong>
+            <span class="sub">Soft pattern</span>
+          </button>
+        </div>
+        <div class="shelf-ledge" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- SHELF 2: MENTAL HEALTH BOOKS LIBRARY -->
+    <div class="lib-section">
+      <div class="shelf-header">
+        <h2>📚 Mental Health Reading Shelf</h2>
+        <span>Click any book to read inside the page</span>
+      </div>
+      <div class="library-shelf">
+        <div class="book-shelf-grid">
+          <!-- Book 1: The Calm Within (Moon & Cloud Waves) -->
+          <button type="button" class="book-cover-btn" data-book="calm">
+            <svg class="bk-art" viewBox="0 0 160 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e3aa8"/><stop offset="55%" stop-color="#8b6fe6"/><stop offset="100%" stop-color="#c9b4fb"/></linearGradient></defs>
+              <rect width="160" height="220" fill="url(#g1)"/>
+              <circle cx="102" cy="84" r="32" fill="#f7efff" opacity="0.22"/>
+              <path d="M106 56a26 26 0 1 0 16 44 21 21 0 1 1-16-44Z" fill="#fff7ff"/>
+              <circle cx="52" cy="52" r="2" fill="#fff"/><circle cx="70" cy="40" r="1.5" fill="#fff"/><circle cx="132" cy="44" r="1.8" fill="#fff"/>
+              <path d="M0 156 Q40 132 82 154 T160 144 V220 H0Z" fill="rgba(255,255,255,0.20)"/>
+              <path d="M0 176 Q48 158 96 178 T160 168 V220 H0Z" fill="rgba(56,34,122,0.28)"/>
+            </svg>
+            <div class="book-cover-meta">
+              <span class="bk-tag">Anxiety Guide</span>
+              <div><div class="bk-title">The Calm Within</div><div class="bk-author">AAS MIND CARE</div></div>
+            </div>
+          </button>
+
+          <!-- Book 2: Untangling Overthinking (Flowing Thread Ribbons) -->
+          <button type="button" class="book-cover-btn" data-book="cbt">
+            <svg class="bk-art" viewBox="0 0 160 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5368db"/><stop offset="55%" stop-color="#8796f4"/><stop offset="100%" stop-color="#c3ccff"/></linearGradient></defs>
+              <rect width="160" height="220" fill="url(#g2)"/>
+              <path d="M18 118 C48 64, 92 146, 80 88 C68 38, 126 98, 152 62" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M10 132 C44 96, 88 158, 108 106 C122 72, 138 82, 158 76" fill="none" stroke="rgba(240,224,255,0.58)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M0 152 C52 132, 102 150, 160 132" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+              <circle cx="80" cy="96" r="24" fill="rgba(255,255,255,0.16)"/>
+            </svg>
+            <div class="book-cover-meta">
+              <span class="bk-tag">CBT Guide</span>
+              <div><div class="bk-title">Untangling Overthinking</div><div class="bk-author">AAS MIND CARE</div></div>
+            </div>
+          </button>
+
+          <!-- Book 3: Gentle Boundaries (Glowing Candle & Halo) -->
+          <button type="button" class="book-cover-btn" data-book="burnout">
+            <svg class="bk-art" viewBox="0 0 160 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c44b8"/><stop offset="55%" stop-color="#b57ce6"/><stop offset="100%" stop-color="#eacbf9"/></linearGradient></defs>
+              <rect width="160" height="220" fill="url(#g3)"/>
+              <circle cx="84" cy="92" r="44" fill="#fff1ff" opacity="0.24"/>
+              <circle cx="84" cy="92" r="24" fill="#fff8ff" opacity="0.34"/>
+              <path d="M84 68 C94 82, 94 98, 84 102 C74 98, 74 82, 84 68Z" fill="#fff8d6"/>
+              <rect x="66" y="102" width="36" height="58" rx="8" fill="rgba(255,255,255,0.82)"/>
+              <ellipse cx="84" cy="160" rx="44" ry="8" fill="rgba(68,30,112,0.28)"/>
+            </svg>
+            <div class="book-cover-meta">
+              <span class="bk-tag">Rest &amp; Calm</span>
+              <div><div class="bk-title">Gentle Boundaries</div><div class="bk-author">AAS MIND CARE</div></div>
+            </div>
+          </button>
+
+          <!-- Book 4: Present Mind (Water Ripples & Leaves) -->
+          <button type="button" class="book-cover-btn" data-book="mindful">
+            <svg class="bk-art" viewBox="0 0 160 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#487bc9"/><stop offset="55%" stop-color="#7fb1ed"/><stop offset="100%" stop-color="#cce6ff"/></linearGradient></defs>
+              <rect width="160" height="220" fill="url(#g4)"/>
+              <ellipse cx="84" cy="136" rx="52" ry="16" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.8"/>
+              <ellipse cx="84" cy="136" rx="30" ry="9" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="1.6"/>
+              <path d="M52 98 C72 62, 108 62, 102 96 C90 108, 66 110, 52 98Z" fill="rgba(255,255,255,0.78)"/>
+              <path d="M60 98 L98 78" stroke="rgba(82,126,204,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M106 106 C118 88, 134 92, 132 108 C122 114, 112 114, 106 106Z" fill="rgba(232,244,255,0.72)"/>
+            </svg>
+            <div class="book-cover-meta">
+              <span class="bk-tag">Mindfulness</span>
+              <div><div class="bk-title">Present Mind</div><div class="bk-author">AAS MIND CARE</div></div>
+            </div>
+          </button>
+
+          <!-- Book 5: Emotional Resilience (Balanced Stones & Sprout) -->
+          <button type="button" class="book-cover-btn" data-book="resilience">
+            <svg class="bk-art" viewBox="0 0 160 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b4db0"/><stop offset="58%" stop-color="#c384dc"/><stop offset="100%" stop-color="#f0d1fa"/></linearGradient></defs>
+              <rect width="160" height="220" fill="url(#g5)"/>
+              <path d="M84 102 V68" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M84 82 C66 78, 62 62, 82 64 C84 72, 84 82, 84 82Z" fill="rgba(255,255,255,0.88)"/>
+              <path d="M84 76 C102 72, 106 56, 86 58 C84 66, 84 76, 84 76Z" fill="rgba(255,244,255,0.84)"/>
+              <ellipse cx="84" cy="112" rx="22" ry="10" fill="rgba(255,255,255,0.68)"/>
+              <ellipse cx="84" cy="128" rx="32" ry="13" fill="rgba(240,224,255,0.62)"/>
+              <ellipse cx="84" cy="148" rx="44" ry="15" fill="rgba(96,42,130,0.28)"/>
+            </svg>
+            <div class="book-cover-meta">
+              <span class="bk-tag">Resilience</span>
+              <div><div class="bk-title">Emotional Resilience</div><div class="bk-author">AAS MIND CARE</div></div>
+            </div>
+          </button>
+
+          <!-- Book 6: Self-Compassion Notes (Blooming Lotus) -->
+          <button type="button" class="book-cover-btn" data-book="compassion">
+            <svg class="bk-art" viewBox="0 0 160 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6850c8"/><stop offset="55%" stop-color="#a690ef"/><stop offset="100%" stop-color="#e8d8ff"/></linearGradient></defs>
+              <rect width="160" height="220" fill="url(#g6)"/>
+              <circle cx="84" cy="106" r="46" fill="#fff" opacity="0.16"/>
+              <path d="M84 56 C100 84, 100 112, 84 128 C68 112, 68 84, 84 56Z" fill="rgba(255,255,255,0.92)"/>
+              <path d="M84 128 C58 114, 42 92, 54 70 C74 82, 82 104, 84 128Z" fill="rgba(255,232,255,0.78)"/>
+              <path d="M84 128 C110 114, 126 92, 114 70 C94 82, 86 104, 84 128Z" fill="rgba(255,232,255,0.78)"/>
+              <path d="M84 128 C44 126, 26 112, 34 94 C58 98, 76 112, 84 128Z" fill="rgba(255,255,255,0.52)"/>
+              <path d="M84 128 C124 126, 142 112, 134 94 C110 98, 92 112, 84 128Z" fill="rgba(255,255,255,0.52)"/>
+            </svg>
+            <div class="book-cover-meta">
+              <span class="bk-tag">Self-Kindness</span>
+              <div><div class="bk-title">Self-Compassion Notes</div><div class="bk-author">AAS MIND CARE</div></div>
+            </div>
+          </button>
+        </div>
+        <div class="shelf-ledge" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="contact-footer-zone" style="padding-top:10px;background:linear-gradient(180deg, transparent 0%, #8e74e4 10%, #6d50d6 100%);">
+      <div class="container">
+        <footer class="site-footer" style="padding-top:34px;">
+          <div class="footer-top">
+            <ul class="footer-links">
+              <li><a href="./index.html#home">Home</a></li>
+              <li><a href="./index.html#about">About</a></li>
+              <li><a href="./index.html#mental-health">Mental Health</a></li>
+              <li><a href="./index.html#healing">Healing Process</a></li>
+              <li><a href="./index.html#doctor">Dr. Sukhpreet</a></li>
+              <li><a href="./games.html">Games</a></li>
+              <li><a href="./index.html#contact">Contact</a></li>
+            </ul>
+            <span class="trust-pill">Confidential Care</span>
+          </div>
+          <p class="footer-bottom">&copy; 2026 Aas Mind Care. All rights reserved. Guided by Dr. Sukhpreet Kaur, Clinical Psychologist.</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- IN-PAGE POP-UP MODAL (SHARED BY ALL GAMES & BOOKS WITH TOP-RIGHT ×) -->
+  <div class="popup-backdrop" id="libPopup" role="dialog" aria-modal="true">
+    <div class="popup-card">
+      <button type="button" class="popup-close" id="popupCloseBtn" aria-label="Close popup">&times;</button>
+      <div id="popupContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileDrawer')?.classList.toggle('open');
+    });
+
+    const popup = document.getElementById('libPopup');
+    const content = document.getElementById('popupContent');
+    let cleanupFn = null;
+
+    function openPopup(html, onMount) {
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      content.innerHTML = html;
+      popup.classList.add('open');
+      if (onMount) cleanupFn = onMount(content) || null;
+    }
+    function closePopup() {
+      popup.classList.remove('open');
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      content.innerHTML = '';
+    }
+    document.getElementById('popupCloseBtn').addEventListener('click', closePopup);
+    popup.addEventListener('click', (e) => { if (e.target === popup) closePopup(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopup(); });
+
+    // Soft Web Audio pop sound
+    function playBubblePopSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(860, ctx.currentTime + 0.065);
+        gain.gain.setValueAtTime(0.11, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.085);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (_) {}
+    }
+
+    // GAMES DEFINITIONS
+    const games = {
+      bubbles() {
+        openPopup(`
+          <span class="section-eyebrow">Stress Relief</span>
+          <h3 style="margin-top:6px;">Real Soap Bubbles</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:6px;">Tap the floating iridescent soap bubbles to pop them softly. Popped: <strong id="popCount">0</strong></p>
+          <div class="soap-arena" id="soapArena"></div>
+          <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;">
+            <label style="font-size:0.82rem;color:var(--ink-heading);display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="soundToggle" checked /> Soft pop sound
+            </label>
+            <button type="button" class="btn btn-glass btn-sm" id="addBubbleBtn">Blow More Bubbles</button>
+          </div>
+        `, (root) => {
+          const arena = root.querySelector('#soapArena');
+          const countEl = root.querySelector('#popCount');
+          const soundEl = root.querySelector('#soundToggle');
+          let count = 0;
+          let activeBubbles = [];
+          let rafId = null;
+
+          function spawnOne(yOverride) {
+            const size = 40 + Math.random() * 44;
+            const b = document.createElement('div');
+            b.className = 'soap-bubble';
+            b.style.width = `${size}px`;
+            b.style.height = `${size}px`;
+            b.style.animationDelay = `${-Math.random() * 3}s`;
+
+            const state = {
+              el: b,
+              size,
+              x: 12 + Math.random() * Math.max(80, arena.clientWidth - size - 24),
+              y: yOverride !== undefined ? yOverride : arena.clientHeight + Math.random() * 60,
+              vy: 0.35 + Math.random() * 0.45,
+              driftPhase: Math.random() * Math.PI * 2,
+              driftAmp: 0.28 + Math.random() * 0.38,
+              alive: true,
+            };
+
+            b.addEventListener('pointerdown', (ev) => {
+              ev.stopPropagation();
+              if (!state.alive) return;
+              state.alive = false;
+              count++;
+              countEl.textContent = count;
+              if (soundEl.checked) playBubblePopSound();
+
+              const cx = state.x + size * 0.5;
+              const cy = state.y + size * 0.5;
+
+              // Expanding soap ring
+              const ring = document.createElement('div');
+              ring.className = 'pop-ring';
+              ring.style.width = `${size}px`;
+              ring.style.height = `${size}px`;
+              ring.style.left = `${cx}px`;
+              ring.style.top = `${cy}px`;
+              arena.appendChild(ring);
+              setTimeout(() => ring.remove(), 440);
+
+              // Bursting soap droplets
+              for (let d = 0; d < 8; d++) {
+                const ang = (d / 8) * Math.PI * 2 + Math.random() * 0.4;
+                const dist = size * 0.55 + Math.random() * 26;
+                const drop = document.createElement('div');
+                drop.className = 'pop-droplet';
+                drop.style.left = `${cx}px`;
+                drop.style.top = `${cy}px`;
+                drop.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+                drop.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+                arena.appendChild(drop);
+                setTimeout(() => drop.remove(), 540);
+              }
+
+              b.remove();
+              activeBubbles = activeBubbles.filter((x) => x !== state);
+              setTimeout(() => { if (arena.isConnected) spawnOne(); }, 600);
+            });
+
+            arena.appendChild(b);
+            activeBubbles.push(state);
+          }
+
+          for (let i = 0; i < 8; i++) spawnOne(40 + Math.random() * 220);
+          root.querySelector('#addBubbleBtn').addEventListener('click', () => {
+            for (let i = 0; i < 4; i++) spawnOne();
+          });
+
+          function tick(now) {
+            const w = arena.clientWidth || 480;
+            const h = arena.clientHeight || 300;
+            activeBubbles.forEach((s) => {
+              if (!s.alive) return;
+              s.y -= s.vy;
+              s.x += Math.sin(now * 0.0014 + s.driftPhase) * s.driftAmp;
+              if (s.x < 4) s.x = 4;
+              if (s.x > w - s.size - 4) s.x = w - s.size - 4;
+              if (s.y < -s.size - 8) {
+                s.y = h + 16;
+                s.x = 12 + Math.random() * Math.max(80, w - s.size - 24);
+              }
+              s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
+            });
+            rafId = requestAnimationFrame(tick);
+          }
+          rafId = requestAnimationFrame(tick);
+          return () => cancelAnimationFrame(rafId);
+        });
+      },
+
+      breathing() {
+        openPopup(`
+          <span class="section-eyebrow">Nervous System Reset</span>
+          <h3 style="margin-top:6px;">Box Breathing (4-4-4-4)</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">Match your breath calmly with the glowing lavender orb.</p>
+          <div class="breath-stage"><div class="breath-orb" id="bOrb">Ready</div></div>
+          <button type="button" class="btn btn-primary" style="width:100%;" id="bBtn">Start Breathing</button>
+        `, (root) => {
+          const orb = root.querySelector('#bOrb');
+          const btn = root.querySelector('#bBtn');
+          const seq = [
+            { t: 'Inhale', ex: true }, { t: 'Hold', ex: true },
+            { t: 'Exhale', ex: false }, { t: 'Rest', ex: false },
+          ];
+          let timer = null, idx = 0;
+          btn.addEventListener('click', () => {
+            if (timer) {
+              clearInterval(timer); timer = null;
+              orb.classList.remove('expand'); orb.textContent = 'Ready'; btn.textContent = 'Start Breathing';
+              return;
+            }
+            const step = () => { const p = seq[idx++ % 4]; orb.textContent = p.t; orb.classList.toggle('expand', p.ex); };
+            step(); timer = setInterval(step, 4000); btn.textContent = 'Pause Breathing';
+          });
+          return () => { if (timer) clearInterval(timer); };
+        });
+      },
+
+      memory() {
+        openPopup(`
+          <span class="section-eyebrow">Gentle Focus</span>
+          <h3 style="margin-top:6px;">Calm Memory Match</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">Find all 6 peaceful pairs at your own pace. Moves: <strong id="mMoves">0</strong></p>
+          <div class="mem-grid" id="mGrid"></div>
+          <button type="button" class="btn btn-glass btn-sm" style="width:100%;" id="mReset">Shuffle Again</button>
+        `, (root) => {
+          const grid = root.querySelector('#mGrid');
+          const movesEl = root.querySelector('#mMoves');
+          const icons = ['🌿', '🌙', '💜', '✨', '🌸', '☁️'];
+          let flipped = [], moves = 0, locked = false;
+          function setup() {
+            flipped = []; moves = 0; locked = false; movesEl.textContent = '0';
+            grid.innerHTML = '';
+            [...icons, ...icons].sort(() => Math.random() - 0.5).forEach((ico) => {
+              const btn = document.createElement('button');
+              btn.className = 'mem-tile'; btn.textContent = '✦';
+              btn.addEventListener('click', () => {
+                if (locked || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+                btn.classList.add('flipped'); btn.textContent = ico; flipped.push({ btn, ico });
+                if (flipped.length === 2) {
+                  moves++; movesEl.textContent = moves;
+                  const [a, b] = flipped;
+                  if (a.ico === b.ico) {
+                    a.btn.classList.add('matched'); b.btn.classList.add('matched'); flipped = [];
+                  } else {
+                    locked = true;
+                    setTimeout(() => {
+                      a.btn.classList.remove('flipped'); b.btn.classList.remove('flipped');
+                      a.btn.textContent = '✦'; b.btn.textContent = '✦'; flipped = []; locked = false;
+                    }, 650);
+                  }
+                }
+              });
+              grid.appendChild(btn);
+            });
+          }
+          root.querySelector('#mReset').addEventListener('click', setup);
+          setup();
+        });
+      },
+
+      grounding() {
+        openPopup(`
+          <span class="section-eyebrow">Anxiety Anchor</span>
+          <h3 style="margin-top:6px;">5-4-3-2-1 Grounding</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">Tap each sensory step once you gently notice it around you right now.</p>
+          <div class="ground-list" id="gList">
+            <div class="ground-item"><span>👀</span><span>Notice <strong>5 things</strong> you can see around you</span></div>
+            <div class="ground-item"><span>✋</span><span>Feel <strong>4 textures</strong> you can gently touch</span></div>
+            <div class="ground-item"><span>👂</span><span>Listen for <strong>3 soft sounds</strong> nearby</span></div>
+            <div class="ground-item"><span>🌸</span><span>Notice <strong>2 subtle scents</strong> in the air</span></div>
+            <div class="ground-item"><span>💜</span><span>Take <strong>1 slow breath</strong> and thank yourself</span></div>
+          </div>
+          <p id="gDone" style="font-size:0.86rem;font-weight:700;color:var(--purple-600);text-align:center;min-height:22px;"></p>
+        `, (root) => {
+          const items = Array.from(root.querySelectorAll('.ground-item'));
+          const doneEl = root.querySelector('#gDone');
+          items.forEach((it) => {
+            it.addEventListener('click', () => {
+              it.classList.toggle('done');
+              const left = items.filter((x) => !x.classList.contains('done')).length;
+              doneEl.textContent = left === 0 ? 'You are grounded in the present moment 💜' : '';
+            });
+          });
+        });
+      },
+
+      gratitude() {
+        openPopup(`
+          <span class="section-eyebrow">Positive Reflection</span>
+          <h3 style="margin-top:6px;">Gratitude Jar</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">Write one small thing that brought comfort today and drop it into the jar.</p>
+          <div class="jar-box" id="jarBox">
+            <span class="jar-note">A warm cup of tea ☕</span>
+            <span class="jar-note">Showing up today 💜</span>
+          </div>
+          <form id="jarForm" style="display:flex;gap:8px;">
+            <input type="text" class="form-input" id="jarInput" placeholder="Something I appreciate today..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+        `, (root) => {
+          const jar = root.querySelector('#jarBox');
+          const inp = root.querySelector('#jarInput');
+          root.querySelector('#jarForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = inp.value.trim();
+            if (!val) return;
+            const span = document.createElement('span');
+            span.className = 'jar-note';
+            span.textContent = val;
+            jar.appendChild(span);
+            inp.value = '';
+          });
+        });
+      },
+
+      colorflow() {
+        openPopup(`
+          <span class="section-eyebrow">Mindful Attention</span>
+          <h3 style="margin-top:6px;">Calm Color Flow</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">Watch the soft lavender sequence glow, then tap it back calmly. Round: <strong id="cfRound">1</strong></p>
+          <div class="color-pads">
+            <button class="color-pad" data-p="0" style="background:linear-gradient(135deg,#d8c4ff,#9d7ef0);"></button>
+            <button class="color-pad" data-p="1" style="background:linear-gradient(135deg,#bdd8ff,#7ea2f2);"></button>
+            <button class="color-pad" data-p="2" style="background:linear-gradient(135deg,#f4c2f6,#c87ce0);"></button>
+            <button class="color-pad" data-p="3" style="background:linear-gradient(135deg,#c7f0ea,#7cc5c6);"></button>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" id="cfStart">Start Gentle Sequence</button>
+        `, (root) => {
+          const pads = Array.from(root.querySelectorAll('.color-pad'));
+          const roundEl = root.querySelector('#cfRound');
+          const startBtn = root.querySelector('#cfStart');
+          let seq = [], userIdx = 0, playing = false;
+          function flash(i) {
+            pads[i].classList.add('glow');
+            setTimeout(() => pads[i].classList.remove('glow'), 420);
+          }
+          function nextRound() {
+            playing = true; userIdx = 0;
+            seq.push(Math.floor(Math.random() * 4));
+            roundEl.textContent = seq.length;
+            seq.forEach((p, idx) => setTimeout(() => flash(p), 500 + idx * 620));
+            setTimeout(() => { playing = false; }, 500 + seq.length * 620);
+          }
+          startBtn.addEventListener('click', () => { seq = []; nextRound(); });
+          pads.forEach((pad, idx) => {
+            pad.addEventListener('click', () => {
+              if (playing || !seq.length) return;
+              flash(idx);
+              if (idx === seq[userIdx]) {
+                userIdx++;
+                if (userIdx === seq.length) setTimeout(nextRound, 650);
+              } else {
+                startBtn.textContent = `Nice try! Restart (Reached ${seq.length})`;
+                seq = [];
+              }
+            });
+          });
+        });
+      },
+    };
+
+    // BOOKS DEFINITIONS (Readable In-Page Chapters!)
+    const books = {
+      calm: {
+        title: 'The Calm Within', tag: 'Anxiety & Nervous System Guide',
+        chapters: [
+          { name: 'Ch 1 · Understanding Worry', text: 'Anxiety is not a flaw in your character. It is an overprotective alarm system trying to keep you safe. When your brain senses uncertainty, it speeds up breathing and heart rate to prepare for action. Naming the feeling ("My mind is sounding an alarm right now") gives you space between yourself and the fear.', tip: 'Try exhaling a little longer than you inhale (4s in, 6s out) to help your body settle.' },
+          { name: 'Ch 2 · Stopping Spirals', text: 'Most anxious spirals live in imagined futures. Write down the worry on paper and ask two simple questions: "Is this happening right this second?" and "What is one small step I can actually take today?"', tip: 'Set aside 10 minutes each afternoon as worry time so racing thoughts do not take over your evening.' },
+        ],
+      },
+      cbt: {
+        title: 'Untangling Overthinking', tag: 'Practical CBT Workbook',
+        chapters: [
+          { name: 'Ch 1 · Thoughts Are Not Facts', text: 'Cognitive Behavioral Therapy (CBT) teaches a liberating truth: automatic thoughts are habits of perception, not guaranteed predictions. Learning to spot "all-or-nothing thinking" or "catastrophizing" helps you respond with calm realism rather than harsh self-criticism.', tip: 'Replace "I always mess this up" with "This moment feels hard, and I am still learning."' },
+          { name: 'Ch 2 · The 3-Column Check', text: 'Draw three columns: Situation, Automatic Thought, Balanced Perspective. Taking two minutes to write these down slows emotional reactivity and gives your prefrontal cortex room to guide you kindly.', tip: 'Ask yourself: What would I gently say to a close friend having this exact thought?' },
+        ],
+      },
+      burnout: {
+        title: 'Gentle Boundaries', tag: 'Rest & Burnout Recovery',
+        chapters: [
+          { name: 'Ch 1 · Spotting Quiet Burnout', text: 'Burnout rarely arrives overnight. It shows up as fatigue even after sleep, growing irritability, feeling disconnected from work you once cared about, and guilt whenever you try to rest.', tip: 'Rest is basic maintenance, not a prize you earn only after burning out.' },
+          { name: 'Ch 2 · Kind Ways to Say No', text: 'Boundaries protect your energy for the things that matter most. Short, polite clarity works best: "I appreciate you thinking of me, and I do not have the capacity to take this on this week."', tip: 'Block out 15 quiet, screen-free minutes every evening to let your focus reset.' },
+        ],
+      },
+      mindful: {
+        title: 'Present Mind', tag: 'Everyday Mindfulness Practices',
+        chapters: [
+          { name: 'Ch 1 · Micro-Moments of Calm', text: 'Mindfulness does not require sitting still for an hour. Simply feeling warm water on your hands, noticing the aroma of morning tea, or listening softly to ambient sounds brings your attention home to the present.', tip: 'Pick one daily routine (like brushing teeth) as your silent mindfulness anchor.' },
+          { name: 'Ch 2 · Watching Thoughts Float', text: 'Picture sitting beside a river while leaves float past. Each thought is just a leaf. You do not need to chase it or argue with it, just notice it moving on.', tip: 'Check in a few times a day to unclench your jaw and drop your shoulders.' },
+        ],
+      },
+      resilience: {
+        title: 'Emotional Resilience', tag: 'Navigating Heavy Seasons',
+        chapters: [
+          { name: 'Ch 1 · Bending Without Breaking', text: 'Resilience is not about pretending you don’t hurt. It is allowing difficult feelings to exist honestly while trusting your capacity to heal, adapt, and reach out for support when weight feels heavy.', tip: 'Name your emotion specifically: "lonely," "disappointed," or "exhausted" softens its edge.' },
+          { name: 'Ch 2 · Building Support Anchors', text: 'Humans are wired for co-regulation. Sharing a truthful moment with a trusted friend, family member, or clinical psychologist lightens emotional load dramatically.', tip: 'Healing happens faster when you no longer carry silence alone.' },
+        ],
+      },
+      compassion: {
+        title: 'Self-Compassion Notes', tag: 'Daily Self-Kindness Practice',
+        chapters: [
+          { name: 'Ch 1 · Silencing the Inner Critic', text: 'We often assume harshness keeps us motivated, yet research shows self-criticism increases shame and avoidance. Kindness actually fuels steadier growth and emotional courage.', tip: 'Place one hand softly over your heart when stressed and remind yourself: "I am doing my best."' },
+          { name: 'Ch 2 · Common Humanity', text: 'Rough days often convince us we are the only one struggling. Remembering that plenty of other people face doubt, grief, and stress replaces shame with perspective.', tip: 'Write yourself a quick three-line note the way you would message a close friend.' },
+        ],
+      },
+    };
+
+    function openBook(key) {
+      const b = books[key];
+      if (!b) return;
+      openPopup(`
+        <span class="section-eyebrow">${b.tag}</span>
+        <h3 style="margin-top:6px;">${b.title}</h3>
+        <div class="reader-chapters" id="bkChaps"></div>
+        <div class="reader-body" id="bkBody"></div>
+      `, (root) => {
+        const chapsEl = root.querySelector('#bkChaps');
+        const bodyEl = root.querySelector('#bkBody');
+        function renderChap(i) {
+          const c = b.chapters[i];
+          chapsEl.querySelectorAll('.chap-pill').forEach((p, idx) => p.classList.toggle('active', idx === i));
+          bodyEl.innerHTML = `<h4>${c.name}</h4><p>${c.text}</p><div class="reader-tip">💡 Practice Note: ${c.tip}</div>`;
+        }
+        b.chapters.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'chap-pill';
+          btn.textContent = c.name;
+          btn.addEventListener('click', () => renderChap(idx));
+          chapsEl.appendChild(btn);
+        });
+        renderChap(0);
+      });
+    }
+
+    document.querySelectorAll('[data-game]').forEach((btn) => {
+      btn.addEventListener('click', () => games[btn.dataset.game]?.());
+    });
+    document.querySelectorAll('[data-book]').forEach((btn) => {
+      btn.addEventListener('click', () => openBook(btn.dataset.book));
+    });
+  </script>
+</body>
+</html>
