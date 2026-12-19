@@ -447,3 +447,143 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
 }
+
+/* =====================================================================
+   10. SERVICES HORIZONTAL SLIDESHOW, NEON TAP GLOW & DETAIL MODAL
+   ===================================================================== */
+const servicesData = {
+  anxiety: {
+    tag: 'Service 01',
+    title: 'Anxiety Treatment',
+    body: 'Structured clinical sessions focused on reducing constant worry, panic episodes, restlessness, and physical tension.',
+    items: ['CBT techniques for anxious thought loops', 'Breathing and nervous-system grounding exercises', 'Practical plans for work, college, and social situations'],
+  },
+  ptsd: {
+    tag: 'Service 02',
+    title: 'PTSD / Trauma Treatment',
+    body: 'Carefully paced, trauma-informed therapy that helps you regain a sense of safety and process distressing memories without feeling overwhelmed.',
+    items: ['Stabilization and emotional safety tools first', 'Gradual processing of difficult memories', 'Support for flashbacks, hypervigilance, and sleep'],
+  },
+  play: {
+    tag: 'Service 03',
+    title: 'Children & Play Therapy',
+    body: 'Child-friendly, play-based sessions designed to help younger kids express emotions, build social confidence, and handle behavioural changes.',
+    items: ['Drawing, storytelling, and structured therapeutic play', 'Support for school anxiety, tantrums, and focus issues', 'Regular check-ins with parents for home strategies'],
+  },
+  corporate: {
+    tag: 'Service 04',
+    title: 'Corporate Psychology',
+    body: 'Workplace mental health programs tailored for teams, managers, and organizations looking to reduce burnout and support healthier work culture.',
+    items: ['Interactive workshops on stress and resilience', 'Burnout prevention and work-life boundary coaching', 'Confidential employee counselling support'],
+  },
+  couple: {
+    tag: 'Service 05',
+    title: 'Couple Therapy',
+    body: 'A balanced, neutral space for partners to work through misunderstandings, recurring arguments, trust concerns, and emotional distance.',
+    items: ['Healthier communication and listening habits', 'Conflict de-escalation skills', 'Rebuilding emotional safety and shared goals'],
+  },
+  marriage: {
+    tag: 'Service 06',
+    title: 'Marriage Counselling',
+    body: 'Dedicated support for married couples and engaged partners navigating family expectations, life transitions, and long-term partnership.',
+    items: ['Pre-marital readiness and expectations alignment', 'Navigating joint-family and financial stressors', 'Strengthening mutual respect and intimacy'],
+  },
+  phobias: {
+    tag: 'Service 07',
+    title: 'Phobias',
+    body: 'Step-by-step therapy to reduce intense fears and avoidance behaviors around specific triggers like heights, travel, crowds, or medical settings.',
+    items: ['Understanding the fear-avoidance cycle', 'Relaxation training paired with gradual exposure', 'Building lasting confidence in avoided situations'],
+  },
+  stress: {
+    tag: 'Service 08',
+    title: 'Stress Management',
+    body: 'Practical coaching and therapy for ongoing overwhelm, exhaustion, irritability, and sleep issues linked to daily responsibilities.',
+    items: ['Identifying energy drains and hidden stressors', 'Sustainable daily recovery and sleep routines', 'Setting firm boundaries without guilt'],
+  },
+  teen: {
+    tag: 'Service 09',
+    title: 'Teen Counselling',
+    body: 'Private, relatable sessions for teenagers dealing with academic pressure, friendships, social media stress, body image, or mood swings.',
+    items: ['Exam stress and concentration strategies', 'Confidence, peer pressure, and identity support', 'Balanced parent guidance that respects teen privacy'],
+  },
+  career: {
+    tag: 'Service 10',
+    title: 'Career Counselling',
+    body: 'Structured guidance for students and professionals feeling stuck about stream selection, job switches, or long-term career direction.',
+    items: ['Clarifying personal strengths and work values', 'Support for academic and career transitions', 'Managing workplace anxiety and decision fatigue'],
+  },
+  internship: {
+    tag: 'Service 11',
+    title: 'Internship Counselling in Clinical Psychology',
+    body: 'Supervised clinical mentorship for psychology students seeking practical training in intake interviewing, case formulation, and counselling ethics.',
+    items: ['Hands-on orientation to clinical case history', 'Guidance on therapy frameworks and documentation', 'Apply directly in the Career & Internships section below'],
+  },
+};
+
+const servicesViewport = document.getElementById('servicesViewport');
+const servicesPrev = document.getElementById('servicesPrev');
+const servicesNext = document.getElementById('servicesNext');
+let resumeTimer = null;
+
+function nudgeServices(delta) {
+  if (!servicesViewport) return;
+  servicesViewport.classList.add('is-paused');
+  servicesViewport.scrollBy({ left: delta, behavior: 'smooth' });
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(() => {
+    servicesViewport.classList.remove('is-paused');
+  }, 4500);
+}
+
+servicesPrev?.addEventListener('click', () => nudgeServices(-320));
+servicesNext?.addEventListener('click', () => nudgeServices(320));
+
+const allServiceCards = document.querySelectorAll('.service-card');
+allServiceCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    allServiceCards.forEach((c) => c.classList.remove('neon-active'));
+    card.classList.add('neon-active');
+
+    const key = card.dataset.service;
+    const info = servicesData[key];
+    if (!info) return;
+
+    document.getElementById('serviceModalTag').textContent = info.tag;
+    document.getElementById('serviceModalTitle').textContent = info.title;
+    document.getElementById('serviceModalBody').textContent = info.body;
+    document.getElementById('serviceModalList').innerHTML = info.items
+      .map((item) => `<li>${item}</li>`)
+      .join('');
+
+    const cta = document.getElementById('serviceModalCta');
+    if (key === 'internship') {
+      cta.textContent = 'Apply for Internship';
+      cta.setAttribute('href', '#career');
+    } else {
+      cta.textContent = 'Book a Consultation';
+      cta.setAttribute('href', '#book');
+    }
+    openModal('serviceModal');
+  });
+});
+
+/* =====================================================================
+   11. CAREER / INTERNSHIP APPLICATION FORM
+   ===================================================================== */
+const careerForm = document.getElementById('careerForm');
+const careerSuccess = document.getElementById('careerSuccess');
+
+careerForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('internName').value.trim();
+  const qualification = document.getElementById('internQualification').value.trim();
+  const duration = document.getElementById('internDuration').value;
+  const city = document.getElementById('internCity').value.trim();
+
+  if (careerSuccess) {
+    careerSuccess.textContent = `Thank you, ${name}. Your ${duration} internship application (${qualification}, ${city}) has been received. Our team will contact you soon.`;
+    careerSuccess.classList.add('show');
+  }
+  careerForm.reset();
+  showToast(`Internship application submitted for ${name}!`);
+});
