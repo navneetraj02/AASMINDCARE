@@ -518,6 +518,24 @@ const servicesData = {
     body: 'Supervised clinical mentorship for psychology students seeking practical training in intake interviewing, case formulation, and counselling ethics.',
     items: ['Hands-on orientation to clinical case history', 'Guidance on therapy frameworks and documentation', 'Apply directly in the Career & Internships section below'],
   },
+  ocd: {
+    tag: 'Service 12',
+    title: 'OCD Treatment',
+    body: 'Structured, evidence-based therapy for intrusive thoughts and repetitive behaviours that feel difficult to control.',
+    items: ['Understanding obsession and compulsion cycles', 'Exposure and Response Prevention (ERP) therapy', 'Practical strategies to reduce reassurance seeking and avoidance'],
+  },
+  addiction: {
+    tag: 'Service 13',
+    title: 'Addiction Treatment',
+    body: 'Confidential support for people affected by substance use or harmful behavioural patterns who want more control over their choices.',
+    items: ['Identifying triggers and high-risk situations', 'Building motivation and relapse-prevention skills', 'Healthier coping routines and supportive recovery goals'],
+  },
+  depression: {
+    tag: 'Service 14',
+    title: 'Depression Therapy',
+    body: 'Compassionate, structured counselling for persistent low mood, loss of interest, hopelessness, and difficulty managing everyday life.',
+    items: ['Cognitive therapy for negative thought patterns', 'Small, achievable steps toward daily routines and activity', 'Support for sleep, motivation, relationships, and self-worth'],
+  },
 };
 
 const servicesViewport = document.getElementById('servicesViewport');
