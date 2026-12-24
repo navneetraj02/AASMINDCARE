@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAS MIND CARE - Payment</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png" />
+  <meta name="description" content="Complete your manual UPI QR code or bank transfer payment for Aas Mind Care appointments, therapy packages, assessments, or clinical psychology internships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .pay-hero {
+      padding: 120px 0 26px;
+      text-align: center;
+    }
+    .pay-wrap {
+      max-width: 1120px;
+      margin: 0 auto 72px;
+      padding: 0 20px;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .pay-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 241, 255, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 26px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 54px -22px rgba(74, 54, 148, 0.24);
+    }
+    .pay-card h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+    .pay-card-sub {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .order-box {
+      background: #ffffff;
+      border: 1px solid rgba(154, 138, 224, 0.30);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 0.86rem;
+      border-bottom: 1px dashed rgba(154, 138, 224, 0.22);
+    }
+    .order-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .order-row span {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .order-row strong {
+      color: var(--ink-primary);
+      text-align: right;
+    }
+    .order-total strong {
+      font-size: 1.32rem;
+      color: var(--purple-700);
+    }
+
+    .qr-panel {
+      background: #ffffff;
+      border: 1.5px dashed rgba(138, 110, 230, 0.42);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .qr-img-box {
+      width: 248px;
+      height: 332px;
+      margin: 0 auto 10px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f4f6fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(138, 110, 230, 0.24);
+      box-shadow: 0 12px 28px -14px rgba(64, 42, 138, 0.26);
+    }
+    .bank-actions {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .qr-fallback {
+      padding: 16px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .qr-fallback strong {
+      display: block;
+      color: var(--purple-700);
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .bank-list {
+      display: grid;
+      gap: 10px;
+    }
+    .bank-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(154, 138, 224, 0.24);
+      border-radius: 13px;
+      padding: 10px 14px;
+    }
+    .bank-item small {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .bank-item strong {
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+    .copy-btn {
+      border: 1px solid rgba(138, 110, 230, 0.34);
+      background: #f4efff;
+      color: var(--purple-700);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .copy-btn:hover {
+      background: var(--purple-600);
+      color: #ffffff;
+    }
+
+    .pay-form {
+      display: grid;
+      gap: 13px;
+    }
+    .pay-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-heading);
+      margin-bottom: 5px;
+    }
+    .pay-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .file-drop {
+      border: 1.5px dashed rgba(138, 110, 230, 0.40);
+      background: #faf8ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .file-drop input[type="file"] {
+      width: 100%;
+      margin-top: 6px;
+      font-size: 0.80rem;
+    }
+    .shot-preview {
+      display: none;
+      margin-top: 10px;
+      max-height: 140px;
+      border-radius: 10px;
+      border: 1px solid rgba(138, 110, 230, 0.24);
+    }
+    .pay-notice {
+      background: #fff7e8;
+      border: 1px solid rgba(226, 174, 72, 0.40);
+      color: #6f4c10;
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 0.80rem;
+      line-height: 1.5;
+    }
+    .pay-status {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .pay-status.show { display: block; }
+    .pay-status.pending {
+      background: #eefaf2;
+      border: 1px solid rgba(60, 168, 102, 0.35);
+      color: #1f5c39;
+    }
+    .pay-status.error {
+      background: #fff0f4;
+      border: 1px solid rgba(209, 67, 107, 0.35);
+      color: #8c2444;
+    }
+
+    @media (max-width: 900px) {
+      .pay-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .pay-row-2 { grid-template-columns: 1fr; }
+      .pay-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="./index.html#home" class="brand">
+        <span class="brand-icon-wrap">
+          <img src="./assets/aas-logo.png" alt="AAS MIND CARE logo" />
+        </span>
+        <span>AAS <span class="accent">MIND CARE</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./index.html#home">Home</a></li>
+        <li><a href="./index.html#book">Book Slot</a></li>
+        <li><a href="./index.html#packages">Packages</a></li>
+        <li><a href="./index.html#career">Internships</a></li>
+        <li><a href="./games.html">Games</a></li>
+        <li><a href="./index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="./index.html#book" class="btn btn-glass btn-sm">Back to Booking</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+      <a href="./index.html#home">Home</a>
+      <a href="./index.html#book">Book Slot</a>
+      <a href="./index.html#packages">Packages</a>
+      <a href="./index.html#career">Internships</a>
+      <a href="./games.html">Games</a>
+      <a href="./index.html#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pay-hero">
+      <div class="container">
+        <span class="section-eyebrow">Manual UPI &amp; Bank Payment</span>
+        <h1 class="hero-title" style="font-size:clamp(1.9rem,3.8vw,2.85rem);margin-top:8px;">Complete Your <span class="highlight">Payment</span></h1>
+        <p class="hero-subtitle" style="max-width:620px;margin:10px auto 0;">
+          Scan the QR code or transfer using the bank details below, then submit your UTR / Transaction ID for manual verification.
+        </p>
+      </div>
+    </section>
+
+    <div class="pay-wrap">
+      <div class="pay-grid">
+        <!-- Left: Order Summary + QR Code + Bank Details -->
+        <div class="pay-card">
+          <h2>1. Order Summary &amp; Bank Details</h2>
+          <p class="pay-card-sub">Keep this Reference ID handy until verification is complete.</p>
+
+          <div class="order-box">
+            <div class="order-row"><span>Reference ID</span><strong id="ordRef">AMC-...</strong></div>
+            <div class="order-row"><span>Selected Item</span><strong id="ordItem">Single Consultation</strong></div>
+            <div class="order-row" id="ordScheduleRow"><span>Date &amp; Time</span><strong id="ordSchedule">-</strong></div>
+            <div class="order-row" id="ordModeRow"><span>Mode</span><strong id="ordMode">-</strong></div>
+            <div class="order-row order-total"><span>Amount Payable</span><strong id="ordAmount">&#8377;999</strong></div>
+          </div>
+
+          <div class="qr-panel">
+            <div class="qr-img-box">
+              <img
+                src="./assets/payment-qr.png"
+                alt="AAS MIND CARE UPI Payment QR Code"
+                id="qrImg"
+                onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block';"
+              />
+              <div class="qr-fallback" id="qrFallback" style="display:none;">
+                <strong>QR Code Placeholder</strong>
+                Upload your payment QR image as <code>assets/payment-qr.png</code> to show it here automatically.
+              </div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--ink-muted);">
+              Works with GPay, PhonePe, Paytm, BHIM &amp; any UPI app
+            </div>
+          </div>
+
+          <div class="bank-list">
+            <div class="bank-item">
+              <div><small>Account Holder Name</small><strong id="bkHolder">Sukhpreet Nijjar</strong></div>
+              <button type="button" class="copy-btn" data-copy="bkHolder">Copy</button>
+            </div>
+            <div class="bank-item">
+              <div><small>Bank Name</small><strong id="bkName">Punjab National Bank (PNB)</strong></div>
+            </div>
+            <div class="bank-item">
+              <div><small>Account Number</small><strong id="bkAcc" data-masked="••••••••••5347" data-full="05142011015347" data-revealed="false">••••••••••5347</strong></div>
+              <div class="bank-actions">
+                <button type="button" class="copy-btn" data-toggle="bkAcc">Show</button>
+                <button type="button" class="copy-btn" data-copy="bkAcc">Copy</button>
+              </div>
+            </div>
+            <div class="bank-item">
+              <div><small>IFSC Code</small><strong id="bkIfsc" data-masked="PUNB0••••10" data-full="PUNB0051410" data-revealed="false">PUNB0••••10</strong></div>
+              <div class="bank-actions">
+                <button type="button" class="copy-btn" data-toggle="bkIfsc">Show</button>
+                <button type="button" class="copy-btn" data-copy="bkIfsc">Copy</button>
+              </div>
+            </div>
+            <div class="bank-item">
+              <div><small>UPI ID</small><strong id="bkUpi">sukhpreet.k.n-3@okaxis</strong></div>
+              <button type="button" class="copy-btn" data-copy="bkUpi">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Payment Proof Submission Form -->
+        <div class="pay-card">
+          <h2>2. Submit Payment Proof</h2>
+          <p class="pay-card-sub">Enter the exact transaction ID after paying so we can verify it in our bank statement.</p>
+
+          <form class="pay-form" id="paymentForm">
+            <div class="pay-field">
+              <label for="payName">Full Name</label>
+              <input type="text" id="payName" class="form-input" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="pay-row-2">
+              <div class="pay-field">
+                <label for="payEmail">Email Address</label>
+                <input type="email" id="payEmail" class="form-input" placeholder="For confirmation mail" required />
+              </div>
+              <div class="pay-field">
+                <label for="payPhone">Phone / WhatsApp</label>
+                <input type="tel" id="payPhone" class="form-input" placeholder="10-digit number" required />
+              </div>
+            </div>
+
+            <div class="pay-row-2">
+              <div class="pay-field">
+                <label for="payMethod">Payment Method</label>
+                <select id="payMethod" class="form-input" required>
+                  <option value="UPI / QR Code">UPI / QR Code</option>
+                  <option value="IMPS / NEFT">IMPS / NEFT</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+              </div>
+              <div class="pay-field">
+                <label for="payUtr">UTR / Transaction ID</label>
+                <input type="text" id="payUtr" class="form-input" placeholder="e.g., 435912345678" required />
+              </div>
+            </div>
+
+            <div class="pay-field">
+              <label for="payNotes">Additional Notes (Optional)</label>
+              <textarea id="payNotes" class="form-input" rows="2" placeholder="Any note for Dr. Sukhpreet or our team..."></textarea>
+            </div>
+
+            <div class="file-drop">
+              <strong style="color:var(--ink-heading);">Upload Payment Screenshot (Optional, max 3 MB)</strong>
+              <input type="file" id="payShot" accept="image/png,image/jpeg,image/webp" />
+              <img id="shotPreview" class="shot-preview" alt="Uploaded payment screenshot preview" />
+            </div>
+
+            <div class="pay-notice">
+              <strong>Important:</strong> Submitting this form does <em>not</em> instantly confirm your appointment. You will receive a <strong>Pending Verification</strong> email first, and your final confirmation email will be sent only after we verify the payment in our bank/UPI app.
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="paySubmitBtn" style="width:100%;">
+              Submit Payment Details for Verification
+            </button>
+
+            <div class="pay-status" id="payStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-footer-zone" style="padding-top:10px;background:linear-gradient(180deg, transparent 0%, #8e74e4 10%, #6d50d6 100%);">
+      <div class="container">
+        <footer class="site-footer" style="padding-top:34px;">
+          <div class="footer-top">
+            <ul class="footer-links">
+              <li><a href="./index.html#home">Home</a></li>
+              <li><a href="./index.html#book">Book Slot</a></li>
+              <li><a href="./index.html#packages">Packages</a></li>
+              <li><a href="./games.html">Games</a></li>
+              <li><a href="mailto:aasmindcare@gmail.com">aasmindcare@gmail.com</a></li>
+            </ul>
+            <span class="trust-pill">Confidential Care</span>
+          </div>
+          <p class="footer-bottom">&copy; 2026 Aas Mind Care. All rights reserved. Need help? Email aasmindcare@gmail.com</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/sparkles.js" defer></script>
+  <script>
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileDrawer')?.classList.toggle('open');
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const now = new Date();
+    const dateStamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+    const randCode = String(Math.floor(1000 + Math.random() * 9000));
+    const refId = params.get('ref') || `AMC-${dateStamp}-${randCode}`;
+
+    const order = {
+      refId,
+      type: params.get('type') || 'appointment',
+      item: params.get('item') || 'Single Consultation',
+      amount: (params.get('amount') || '999').replace(/[^0-9]/g, '') || '999',
+      date: params.get('date') || '',
+      time: params.get('time') || '',
+      mode: params.get('mode') || '',
+      qualification: params.get('qualification') || '',
+      city: params.get('city') || '',
+      duration: params.get('duration') || '',
+    };
+
+    document.getElementById('ordRef').textContent = order.refId;
+    document.getElementById('ordItem').textContent = order.item;
+    document.getElementById('ordAmount').textContent = `₹${order.amount}`;
+
+    if (order.date || order.time) {
+      document.getElementById('ordSchedule').textContent = [order.date, order.time].filter(Boolean).join(' · ');
+    } else {
+      document.getElementById('ordScheduleRow').style.display = 'none';
+    }
+
+    if (order.mode) {
+      document.getElementById('ordMode').textContent = order.mode;
+    } else if (order.duration) {
+      document.getElementById('ordModeRow').querySelector('span').textContent = 'Duration';
+      document.getElementById('ordMode').textContent = order.duration;
+    } else {
+      document.getElementById('ordModeRow').style.display = 'none';
+    }
+
+    // Pre-fill client details when arriving from booking or internship forms
+    if (params.get('name')) document.getElementById('payName').value = params.get('name');
+    if (params.get('email')) document.getElementById('payEmail').value = params.get('email');
+    if (params.get('phone')) document.getElementById('payPhone').value = params.get('phone');
+
+    // Show / Hide masked bank digits
+    document.querySelectorAll('[data-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.toggle);
+        if (!el) return;
+        const isShown = el.dataset.revealed === 'true';
+        if (isShown) {
+          el.textContent = el.dataset.masked;
+          el.dataset.revealed = 'false';
+          btn.textContent = 'Show';
+        } else {
+          el.textContent = el.dataset.full;
+          el.dataset.revealed = 'true';
+          btn.textContent = 'Hide';
+        }
+      });
+    });
+
+    // Copy buttons (always copy full value when available)
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        const text = (el?.dataset.full || el?.textContent || '').trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = orig), 1600);
+        } catch {
+          btn.textContent = 'Select & Copy';
+        }
+      });
+    });
+
+    // Optional screenshot preview & base64 conversion
+    let screenshotPayload = null;
+    const shotInput = document.getElementById('payShot');
+    const shotPreview = document.getElementById('shotPreview');
+
+    shotInput.addEventListener('change', () => {
+      const file = shotInput.files?.[0];
+      screenshotPayload = null;
+      if (!file) {
+        shotPreview.style.display = 'none';
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        alert('Please choose an image smaller than 3 MB.');
+        shotInput.value = '';
+        shotPreview.style.display = 'none';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        screenshotPayload = { name: file.name, dataUrl: reader.result };
+        shotPreview.src = reader.result;
+        shotPreview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Submit payment proof to Vercel serverless API
+    const form = document.getElementById('paymentForm');
+    const submitBtn = document.getElementById('paySubmitBtn');
+    const statusBox = document.getElementById('payStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusBox.className = 'pay-status';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting for verification...';
+
+      const payload = {
+        ...order,
+        name: document.getElementById('payName').value.trim(),
+        email: document.getElementById('payEmail').value.trim(),
+        phone: document.getElementById('payPhone').value.trim(),
+        paymentMethod: document.getElementById('payMethod').value,
+        utr: document.getElementById('payUtr').value.trim(),
+        notes: document.getElementById('payNotes').value.trim(),
+        screenshot: screenshotPayload,
+      };
+
+      try {
+        const resp = await fetch('/api/submit-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data.error || 'Could not submit payment details right now.');
+        }
+
+        statusBox.className = 'pay-status show pending';
+        statusBox.innerHTML = `
+          <strong>Submitted &mdash; Pending Verification</strong><br />
+          Reference ID: <strong>${order.refId}</strong><br />
+          We sent your pending verification receipt to <strong>${payload.email}</strong> and notified our team at <strong>aasmindcare@gmail.com</strong>. Once verified, you will receive your final confirmation email.
+        `;
+        submitBtn.textContent = 'Submitted (Pending Verification)';
+      } catch (err) {
+        statusBox.className = 'pay-status show error';
+        statusBox.textContent = err.message || 'Submission failed. Please try again or email aasmindcare@gmail.com.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Payment Details for Verification';
+      }
+    });
+  </script>
+</body>
+</html>

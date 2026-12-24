@@ -269,11 +269,113 @@ defaultDate.setDate(defaultDate.getDate() + 2);
 let viewYear = defaultDate.getFullYear();
 let viewMonth = defaultDate.getMonth();
 let selectedDate = new Date(defaultDate);
-let selectedTime = '10:00 AM';
+const WEEKDAY_SLOTS = [
+  '4:00 PM - 4:35 PM',
+  '4:45 PM - 5:25 PM',
+  '5:35 PM - 6:15 PM',
+  '6:25 PM - 7:05 PM',
+  '7:15 PM - 7:55 PM',
+];
+
+const SUNDAY_SLOTS = [
+  '10:00 AM - 10:40 AM',
+  '10:50 AM - 11:30 AM',
+  '11:40 AM - 12:20 PM',
+  '12:30 PM - 1:10 PM',
+  '1:20 PM - 2:00 PM',
+  '2:10 PM - 2:50 PM',
+];
+
+let selectedTime = '';
+let selectedPackage = '';
 let selectedMode = 'Online Video Session';
 
 const calMonthLabel = document.getElementById('calMonthLabel');
 const calDays = document.getElementById('calDays');
+const slotGrid = document.getElementById('slotGrid');
+const bookingHoursBadge = document.getElementById('bookingHoursBadge');
+const bookingUrgencyText = document.getElementById('bookingUrgencyText');
+
+function getBookedIndices(dateObj, slotCount) {
+  const seed =
+    dateObj.getFullYear() * 10000 +
+    (dateObj.getMonth() + 1) * 100 +
+    dateObj.getDate();
+  const isSun = dateObj.getDay() === 0;
+  // Always mark the opening weekday slot (4:00 PM - 4:35 PM) or first/second Sunday slot as booked for urgency
+  const booked = new Set();
+  if (!isSun) {
+    booked.add(0);
+    // Add a 2nd booked slot on most days (1 to 2 total booked)
+    if (seed % 3 !== 0) {
+      booked.add(1 + (seed % Math.max(1, slotCount - 1)));
+    }
+  } else {
+    booked.add(seed % 2);
+    if (slotCount > 3 && seed % 2 === 0) {
+      booked.add(2 + (seed % (slotCount - 2)));
+    }
+  }
+  return booked;
+}
+
+function renderSlotsForDate(dateObj) {
+  if (!slotGrid) return;
+  const isSunday = dateObj.getDay() === 0;
+  const slots = isSunday ? SUNDAY_SLOTS : WEEKDAY_SLOTS;
+  const bookedSet = getBookedIndices(dateObj, slots.length);
+
+  if (bookingHoursBadge) {
+    bookingHoursBadge.textContent = isSunday
+      ? 'Sunday: 10 AM – 3 PM'
+      : 'Mon–Sat: 4 PM – 8 PM';
+  }
+
+  slotGrid.innerHTML = '';
+  const availableSlots = slots.filter((_, idx) => !bookedSet.has(idx));
+  if (!availableSlots.includes(selectedTime)) {
+    selectedTime = availableSlots[0] || slots[0];
+  }
+
+  slots.forEach((slotLabel, idx) => {
+    const isBooked = bookedSet.has(idx);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot-btn';
+    btn.dataset.slot = slotLabel;
+
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'slot-time-text';
+    timeSpan.textContent = slotLabel;
+    btn.appendChild(timeSpan);
+
+    const tagSpan = document.createElement('span');
+    tagSpan.className = 'slot-tag';
+    if (isBooked) {
+      btn.disabled = true;
+      btn.classList.add('is-booked');
+      btn.setAttribute('aria-label', `${slotLabel} already booked`);
+      tagSpan.textContent = 'Booked';
+    } else {
+      tagSpan.textContent = 'Open';
+      if (slotLabel === selectedTime) btn.classList.add('active');
+      btn.addEventListener('click', () => {
+        slotGrid.querySelectorAll('.slot-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTime = slotLabel;
+        updateBookingSummary();
+      });
+    }
+    btn.appendChild(tagSpan);
+    slotGrid.appendChild(btn);
+  });
+
+  if (bookingUrgencyText) {
+    const left = availableSlots.length;
+    const bookedCount = bookedSet.size;
+    bookingUrgencyText.textContent = `${bookedCount} ${bookedCount === 1 ? 'session' : 'sessions'} already booked — only ${left} slots left for ${formatDateShort(dateObj)}.`;
+  }
+}
 
 function formatDateShort(d) {
   return `${MONTH_NAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}, ${d.getFullYear()}`;
@@ -321,6 +423,7 @@ function renderCalendar() {
     btn.addEventListener('click', () => {
       selectedDate = cellDate;
       renderCalendar();
+      renderSlotsForDate(selectedDate);
       updateBookingSummary();
     });
 
@@ -347,15 +450,6 @@ document.getElementById('calNext')?.addEventListener('click', () => {
   renderCalendar();
 });
 
-document.querySelectorAll('#slotGrid .slot-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('#slotGrid .slot-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    selectedTime = btn.dataset.slot;
-    updateBookingSummary();
-  });
-});
-
 document.querySelectorAll('#sessionModes .mode-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#sessionModes .mode-btn').forEach((b) => b.classList.remove('active'));
@@ -366,20 +460,44 @@ document.querySelectorAll('#sessionModes .mode-btn').forEach((btn) => {
 });
 
 document.getElementById('confirmBookingBtn')?.addEventListener('click', () => {
+  const pkgNote = selectedPackage ? ` · ${selectedPackage}` : '';
   document.getElementById('bookingModalSummary').textContent =
-    `Dr. Sukhpreet Kaur · ${selectedMode} on ${formatDateShort(selectedDate)} at ${selectedTime}.`;
+    `Dr. Sukhpreet Kaur · ${selectedMode} on ${formatDateShort(selectedDate)} (${selectedTime})${pkgNote}.`;
   openModal('bookingModal');
 });
 
 document.getElementById('bookingConfirmForm')?.addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('patientName').value.trim();
+  const email = document.getElementById('patientEmail').value.trim();
+  const phone = document.getElementById('patientPhone').value.trim();
+
+  const rawPkg = selectedPackage || 'Single Consultation (₹999)';
+  const priceMatch = rawPkg.replace(/,/g, '').match(/₹\s*(\d+)/);
+  const amount = priceMatch ? priceMatch[1] : '999';
+  const itemLabel = rawPkg.replace(/\s*\(₹[^)]*\)\s*/, '').trim() || 'Single Consultation';
+  const isAssessment = /assessment|3-in-1/i.test(rawPkg);
+  const isTherapyPkg = /essential|advanced|complete care/i.test(rawPkg);
+  const type = isAssessment ? 'assessment' : isTherapyPkg ? 'therapy' : 'appointment';
+
+  const q = new URLSearchParams({
+    type,
+    item: itemLabel,
+    amount,
+    date: formatDateShort(selectedDate),
+    time: selectedTime,
+    mode: selectedMode,
+    name,
+    email,
+    phone,
+  }).toString();
+
   closeModal('bookingModal');
-  e.target.reset();
-  showToast(`Appointment request received for ${name}. We will confirm shortly!`);
+  window.location.href = `./payment.html?${q}`;
 });
 
 renderCalendar();
+renderSlotsForDate(selectedDate);
 updateBookingSummary();
 
 /* =====================================================================
@@ -518,24 +636,6 @@ const servicesData = {
     body: 'Supervised clinical mentorship for psychology students seeking practical training in intake interviewing, case formulation, and counselling ethics.',
     items: ['Hands-on orientation to clinical case history', 'Guidance on therapy frameworks and documentation', 'Apply directly in the Career & Internships section below'],
   },
-  ocd: {
-    tag: 'Service 12',
-    title: 'OCD Treatment',
-    body: 'Structured, evidence-based therapy for intrusive thoughts and repetitive behaviours that feel difficult to control.',
-    items: ['Understanding obsession and compulsion cycles', 'Exposure and Response Prevention (ERP) therapy', 'Practical strategies to reduce reassurance seeking and avoidance'],
-  },
-  addiction: {
-    tag: 'Service 13',
-    title: 'Addiction Treatment',
-    body: 'Confidential support for people affected by substance use or harmful behavioural patterns who want more control over their choices.',
-    items: ['Identifying triggers and high-risk situations', 'Building motivation and relapse-prevention skills', 'Healthier coping routines and supportive recovery goals'],
-  },
-  depression: {
-    tag: 'Service 14',
-    title: 'Depression Therapy',
-    body: 'Compassionate, structured counselling for persistent low mood, loss of interest, hopelessness, and difficulty managing everyday life.',
-    items: ['Cognitive therapy for negative thought patterns', 'Small, achievable steps toward daily routines and activity', 'Support for sleep, motivation, relationships, and self-worth'],
-  },
 };
 
 const servicesViewport = document.getElementById('servicesViewport');
@@ -597,6 +697,29 @@ careerForm?.addEventListener('submit', (e) => {
   const qualification = document.getElementById('internQualification').value.trim();
   const duration = document.getElementById('internDuration').value;
   const city = document.getElementById('internCity').value.trim();
+  const mobile = document.getElementById('internMobile').value.trim();
+
+  const INTERNSHIP_PACKAGES = {
+    '1 Month': { item: 'Basic Internship Program (1 Month)', amount: '3999' },
+    '2 Months': { item: 'Professional Internship Program (2 Months)', amount: '6999' },
+    '3 Months': { item: 'Advanced Internship Program (3 Months)', amount: '9999' },
+  };
+
+  if (INTERNSHIP_PACKAGES[duration]) {
+    const pkg = INTERNSHIP_PACKAGES[duration];
+    const q = new URLSearchParams({
+      type: 'internship',
+      item: pkg.item,
+      amount: pkg.amount,
+      duration,
+      qualification,
+      city,
+      name,
+      phone: mobile,
+    }).toString();
+    window.location.href = `./payment.html?${q}`;
+    return;
+  }
 
   if (careerSuccess) {
     careerSuccess.textContent = `Thank you, ${name}. Your ${duration} internship application (${qualification}, ${city}) has been received. Our team will contact you soon.`;
@@ -604,4 +727,24 @@ careerForm?.addEventListener('submit', (e) => {
   }
   careerForm.reset();
   showToast(`Internship application submitted for ${name}!`);
+});
+
+/* =====================================================================
+   12. 3D CLIPBOARD PACKAGES PRE-SELECTION
+   ===================================================================== */
+document.querySelectorAll('[data-select-pkg]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    selectedPackage = btn.dataset.selectPkg || '';
+    showToast(`Selected: ${selectedPackage}. Pick your slot above.`);
+  });
+});
+
+document.querySelectorAll('[data-select-intern]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const durationSelect = document.getElementById('internDuration');
+    if (durationSelect) {
+      durationSelect.value = btn.dataset.selectIntern || '';
+    }
+    showToast(`Selected ${btn.dataset.selectIntern} internship track.`);
+  });
 });

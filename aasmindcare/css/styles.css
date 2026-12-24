@@ -2642,3 +2642,645 @@ textarea.form-input {
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================================================
+   BOOKING TIMINGS, URGENCY BAR & PRE-BOOKED SLOTS
+   ===================================================================== */
+.booking-hours-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.booking-hours-row h3 {
+  margin-bottom: 0;
+}
+
+.booking-hours-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--purple-700);
+  background: #f0eaff;
+  border: 1px solid rgba(138, 110, 230, 0.30);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.booking-hours-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.booking-hours-note strong {
+  color: var(--ink-heading);
+}
+
+.booking-urgency-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff5f7 0%, #fff0f4 100%);
+  border: 1px solid rgba(214, 92, 128, 0.28);
+  color: #8f2d4f;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.urgency-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d94a73;
+  box-shadow: 0 0 0 4px rgba(217, 74, 115, 0.18);
+  flex-shrink: 0;
+  animation: pulseUrgency 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseUrgency {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.18); }
+}
+
+.slot-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 11px;
+  text-align: left;
+  font-size: 0.76rem;
+}
+
+.slot-btn .slot-time-text {
+  white-space: nowrap;
+}
+
+.slot-btn .slot-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(138, 110, 230, 0.12);
+  color: var(--purple-700);
+}
+
+.slot-btn.active .slot-tag {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.slot-btn.is-booked,
+.slot-btn:disabled {
+  background: #f6f4fa;
+  border: 1px dashed rgba(180, 166, 206, 0.7);
+  color: #9e96b5;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.slot-btn.is-booked .slot-time-text {
+  text-decoration: line-through;
+}
+
+.slot-btn.is-booked .slot-tag {
+  background: rgba(214, 92, 128, 0.14);
+  color: #a63d60;
+}
+
+.slot-btn.is-booked:hover {
+  border-color: rgba(180, 166, 206, 0.7);
+  color: #9e96b5;
+}
+
+/* =====================================================================
+   3D WHITE PAPER CLIPBOARD PACKAGES SECTION
+   ===================================================================== */
+.packages-section {
+  position: relative;
+  overflow: visible;
+}
+
+.packages-container {
+  max-width: 1320px;
+  padding: 0 28px;
+}
+
+.packages-section .section-eyebrow {
+  margin-bottom: 14px;
+}
+
+.packages-intro {
+  max-width: 680px;
+  margin: 14px auto 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.pkg-group {
+  margin-top: 64px;
+  overflow: visible;
+}
+
+.pkg-group:first-of-type {
+  margin-top: 44px;
+}
+
+.pkg-group-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.pkg-group-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple-600);
+  background: #efe9ff;
+  border: 1px solid rgba(138, 110, 230, 0.24);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.pkg-group-title {
+  font-size: clamp(1.42rem, 2.5vw, 1.92rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pkg-group-desc {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  max-width: 600px;
+}
+
+/* Full-Visibility Responsive 3D Grid (ZERO Edge Clipping) */
+.clipboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 26px 0 24px;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.clipboard-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1020px;
+  margin: 0 auto;
+  gap: 28px;
+}
+
+/* Realistic 3D "Picked Up From a Table" Hinge Animation */
+@keyframes clipboardPickUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 74px, -110px) rotateX(78deg) scale(0.84);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -18px, 44px) rotateX(-6deg) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.clipboard-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translate3d(0, 74px, -110px) rotateX(78deg) scale(0.84);
+  will-change: transform, opacity;
+}
+
+/* Subtle table contact shadow under each clipboard */
+.clipboard-item::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -14px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(58, 38, 126, 0.24) 0%, transparent 72%);
+  pointer-events: none;
+  opacity: 0.35;
+  transform: scaleX(0.92);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.pkg-group.is-visible .clipboard-item {
+  animation: clipboardPickUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--cb-delay, 0ms) both;
+}
+
+.pkg-group.is-visible .clipboard-item::after {
+  opacity: 0.85;
+  transform: scaleX(1.04);
+}
+
+/* Realistic 3D Clipboard Backing Board */
+.clipboard-3d {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  padding: 20px 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #efeaff 0%, #dfd5fa 48%, #c9bbf2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 28px 46px -22px rgba(62, 42, 132, 0.38),
+    0 10px 0 -4px #b8a6ea,
+    0 14px 20px -10px rgba(56, 36, 120, 0.30),
+    0 2px 0 rgba(255, 255, 255, 0.92) inset;
+  transform-style: preserve-3d;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.34s ease;
+}
+
+.clipboard-item:hover .clipboard-3d {
+  transform: translate3d(0, -10px, 24px) rotateX(2.5deg) scale(1.02);
+  box-shadow:
+    0 36px 56px -22px rgba(62, 42, 132, 0.46),
+    0 12px 0 -4px #b29fe6,
+    0 2px 0 rgba(255, 255, 255, 0.96) inset;
+}
+
+/* Realistic Metallic Silver Clipboard Clip Hardware */
+.clipboard-clip {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(20px);
+  width: 108px;
+  height: 36px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.clip-loop {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 18px;
+  border-radius: 999px 999px 0 0;
+  border: 4px solid #c5c9d6;
+  border-bottom: none;
+  box-shadow: 0 2px 4px rgba(42, 30, 82, 0.24);
+}
+
+.clip-plate {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  border-radius: 8px 8px 11px 11px;
+  background: linear-gradient(180deg, #f8f9fc 0%, #d2d6e4 38%, #aeb4c6 72%, #e6e9f2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 14px -4px rgba(42, 30, 82, 0.36),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+.clip-bar {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #9fa5b8 0%, #f1f3f8 50%, #7f869c 100%);
+  box-shadow: 0 4px 6px rgba(32, 22, 68, 0.32);
+}
+
+/* White Textured Paper Sheet pinned on the clipboard */
+.clipboard-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 368px;
+  padding: 26px 18px 18px;
+  border-radius: 10px 10px 12px 12px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 29px,
+      rgba(148, 128, 220, 0.08) 30px
+    ),
+    linear-gradient(180deg, #ffffff 0%, #fcfbff 100%);
+  border: 1px solid rgba(214, 206, 238, 0.82);
+  box-shadow:
+    0 3px 0 #f4f1fc,
+    0 6px 0 #eae3fa,
+    0 14px 26px -14px rgba(54, 38, 112, 0.28);
+}
+
+.cb-paper-featured {
+  border-color: rgba(126, 92, 232, 0.55);
+  box-shadow:
+    0 3px 0 #f3eeff,
+    0 6px 0 #e6dcff,
+    0 16px 32px -12px rgba(102, 68, 212, 0.34);
+}
+
+.cb-paper-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cb-pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f2edff;
+  color: var(--purple-700);
+  white-space: nowrap;
+}
+
+.cb-pill-accent {
+  background: linear-gradient(135deg, #9a7ef0, #704fd8);
+  color: #ffffff;
+}
+
+.cb-sheet-no {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cb-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.28;
+  min-height: 2.55em;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.cb-price-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px dashed rgba(154, 138, 224, 0.34);
+}
+
+.cb-price {
+  font-size: 1.62rem;
+  font-weight: 800;
+  color: var(--purple-700);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.cb-meta {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.cb-list {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  margin-bottom: 20px;
+  flex: 1;
+  align-content: start;
+}
+
+.cb-list li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 0.80rem;
+  line-height: 1.44;
+  color: var(--ink-body);
+}
+
+.cb-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #704fd8);
+}
+
+.cb-cta {
+  width: 100%;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.pkg-disclaimer {
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+.pkg-extras-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.pkg-info-sheet {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 241, 255, 0.88) 100%);
+  border: 1px solid rgba(196, 182, 238, 0.52);
+  border-radius: 22px;
+  padding: 24px 26px;
+  box-shadow: 0 18px 40px -20px rgba(74, 54, 148, 0.22);
+}
+
+.pkg-info-sheet h4 {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.pkg-info-lead,
+.pkg-info-foot {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.pkg-info-foot {
+  margin-top: 14px;
+  font-style: italic;
+}
+
+.pkg-chip-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pkg-chip-list li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-heading);
+  background: #ffffff;
+  border: 1px solid rgba(154, 138, 224, 0.30);
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 6px 14px -10px rgba(74, 54, 148, 0.25);
+}
+
+.pkg-check-list {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.pkg-check-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.85rem;
+  color: var(--ink-heading);
+  font-weight: 500;
+}
+
+.pkg-check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ede5ff, #d4c4fc);
+  color: var(--purple-700);
+  font-size: 0.68rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1080px) {
+  .clipboard-grid,
+  .clipboard-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 22px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .pkg-extras-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .packages-container {
+    padding: 0 16px;
+  }
+  .clipboard-grid,
+  .clipboard-grid-3 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 34px 12px 30px;
+    margin: 0 -12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(138, 110, 230, 0.45) rgba(235, 228, 252, 0.45);
+  }
+  .clipboard-grid .clipboard-item,
+  .clipboard-grid-3 .clipboard-item {
+    flex: 0 0 84vw;
+    max-width: 320px;
+    scroll-snap-align: center;
+  }
+  .clipboard-grid::-webkit-scrollbar,
+  .clipboard-grid-3::-webkit-scrollbar {
+    height: 6px;
+  }
+  .clipboard-grid::-webkit-scrollbar-track,
+  .clipboard-grid-3::-webkit-scrollbar-track {
+    background: rgba(235, 228, 252, 0.55);
+    border-radius: 999px;
+  }
+  .clipboard-grid::-webkit-scrollbar-thumb,
+  .clipboard-grid-3::-webkit-scrollbar-thumb {
+    background: rgba(138, 110, 230, 0.48);
+    border-radius: 999px;
+  }
+  .slot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clipboard-item {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+  .urgency-dot {
+    animation: none;
+  }
+}

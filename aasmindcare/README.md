@@ -61,7 +61,7 @@ Then open `http://localhost:8765`.
 1. Push this repository to GitHub (`https://github.com/navneetraj02/AASMINDCARE`).
 2. Import the repository in **Vercel** (Framework Preset: **Other** / Static).
    - If the files sit inside a nested `aasmindcare/` folder on GitHub, set **Root Directory** to `aasmindcare` in **Settings → General**.
-3. Update `care@aasmindcare.com`, the canonical domain (`https://aasmindcare.com/`), and sample testimonials with final live details.
+3. Update `aasmindcare@gmail.com`, the canonical domain (`https://aasmindcare.com/`), and sample testimonials with final live details.
 4. Connect the **Booking**, **Career**, and **Contact** forms to a form backend (e.g., Formspree, EmailJS, or WhatsApp link) so submissions reach your inbox.
 5. Submit `https://aasmindcare.com/sitemap.xml` in **Google Search Console**.
 

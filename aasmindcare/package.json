@@ -1,0 +1,9 @@
+{
+  "name": "aasmindcare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AAS MIND CARE website with manual QR/bank payment verification and dual email workflow.",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
