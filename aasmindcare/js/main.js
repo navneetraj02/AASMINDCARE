@@ -632,9 +632,27 @@ const servicesData = {
   },
   internship: {
     tag: 'Service 11',
-    title: 'Internship Counselling in Clinical Psychology',
+    title: 'Counselling in Clinical Psychology',
     body: 'Supervised clinical mentorship for psychology students seeking practical training in intake interviewing, case formulation, and counselling ethics.',
     items: ['Hands-on orientation to clinical case history', 'Guidance on therapy frameworks and documentation', 'Apply directly in the Career & Internships section below'],
+  },
+  ocd: {
+    tag: 'Service 12',
+    title: 'OCD Treatment',
+    body: 'Structured, evidence-based therapy for intrusive thoughts, unwanted doubts, checking, washing, and repetitive mental or physical rituals.',
+    items: ['Exposure and Response Prevention (ERP) tailored at your pace', 'Cognitive strategies for uncertainty and intrusive thoughts', 'Relapse-prevention habits and family psychoeducation'],
+  },
+  depression: {
+    tag: 'Service 13',
+    title: 'Depression Counselling',
+    body: 'Warm, structured psychotherapy for persistent low mood, exhaustion, loss of motivation, sleep changes, and feelings of emotional heaviness.',
+    items: ['CBT and behavioural activation to rebuild daily rhythm', 'Tools for self-critical thoughts and emotional fatigue', 'Supportive progress monitoring with confidential care'],
+  },
+  addiction: {
+    tag: 'Service 14',
+    title: 'Addiction Treatment',
+    body: 'Confidential, non-judgmental psychological recovery support for alcohol use, tobacco cessation, and compulsive behavioural habits.',
+    items: ['Trigger mapping and craving-management strategies', 'Motivational interviewing and relapse-prevention planning', 'Individualized recovery goals with optional family support'],
   },
 };
 
