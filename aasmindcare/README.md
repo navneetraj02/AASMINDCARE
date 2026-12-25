@@ -1,6 +1,6 @@
 # AAS MIND CARE
 
-Clinical psychology and mental wellness website for **Aas Mind Care**, led by **Dr. Sukhpreet Kaur** (Clinical Psychologist).
+Clinical psychology and mental wellness website for **Aas Mind Care**, led by **Dr. Sukhpreet Kaur** (Consultant Psychologist).
 
 Built as a fast, zero-build static website using HTML, CSS, JavaScript, and Three.js (`brain.glb`), ready to host directly on Vercel.
 
@@ -19,10 +19,11 @@ Built as a fast, zero-build static website using HTML, CSS, JavaScript, and Thre
   8. Stress Management
   9. Teen Counselling
   10. Career Counselling
-  11. Counselling in Clinical Psychology
+  11. Counselling in Consultant Psychology
   12. OCD Treatment
   13. Depression Counselling
   14. Addiction Treatment
+  15. Remote Counselling in Clinical Psychology
 - **Mental Health Self-Checks Modal** — Quick Mood Check, Anxiety (GAD-2), Low Mood (PHQ-2), and Burnout reflection tabs with clear non-diagnostic disclaimers.
 - **Booking Calendar (`#book`)** — Interactive monthly calendar, time-slot picker, online/in-clinic session toggle, and confirmation request modal.
 - **Career & Internships (`#career`)** — Internship application form (Full Name, Last Qualification, Duration of Internship, City, Mobile Number).

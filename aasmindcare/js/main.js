@@ -262,9 +262,15 @@ const MONTH_NAMES = [
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
+// Limit booking calendar to the next 15 days only
+const maxDate = new Date(today);
+maxDate.setDate(maxDate.getDate() + 14);
+maxDate.setHours(0, 0, 0, 0);
+
 // Default to two days from today for a crisp ready-to-book state
 const defaultDate = new Date(today);
 defaultDate.setDate(defaultDate.getDate() + 2);
+if (defaultDate > maxDate) defaultDate.setTime(today.getTime());
 
 let viewYear = defaultDate.getFullYear();
 let viewMonth = defaultDate.getMonth();
@@ -392,6 +398,16 @@ function renderCalendar() {
   calMonthLabel.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
   calDays.innerHTML = '';
 
+  const prevBtn = document.getElementById('calPrev');
+  const nextBtn = document.getElementById('calNext');
+  if (prevBtn) {
+    prevBtn.disabled = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+  }
+  if (nextBtn) {
+    const nextMonthStart = new Date(viewYear, viewMonth + 1, 1);
+    nextBtn.disabled = nextMonthStart > maxDate;
+  }
+
   const firstDay = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
@@ -408,7 +424,7 @@ function renderCalendar() {
     btn.className = 'cal-day';
     btn.textContent = day;
 
-    if (cellDate < today) {
+    if (cellDate < today || cellDate > maxDate) {
       btn.disabled = true;
     }
 
@@ -421,6 +437,7 @@ function renderCalendar() {
     }
 
     btn.addEventListener('click', () => {
+      if (cellDate < today || cellDate > maxDate) return;
       selectedDate = cellDate;
       renderCalendar();
       renderSlotsForDate(selectedDate);
@@ -442,6 +459,8 @@ document.getElementById('calPrev')?.addEventListener('click', () => {
 });
 
 document.getElementById('calNext')?.addEventListener('click', () => {
+  const nextMonthStart = new Date(viewYear, viewMonth + 1, 1);
+  if (nextMonthStart > maxDate) return;
   viewMonth++;
   if (viewMonth > 11) {
     viewMonth = 0;
@@ -632,7 +651,7 @@ const servicesData = {
   },
   internship: {
     tag: 'Service 11',
-    title: 'Counselling in Clinical Psychology',
+    title: 'Counselling in Consultant Psychology',
     body: 'Supervised clinical mentorship for psychology students seeking practical training in intake interviewing, case formulation, and counselling ethics.',
     items: ['Hands-on orientation to clinical case history', 'Guidance on therapy frameworks and documentation', 'Apply directly in the Career & Internships section below'],
   },
@@ -653,6 +672,12 @@ const servicesData = {
     title: 'Addiction Treatment',
     body: 'Confidential, non-judgmental psychological recovery support for alcohol use, tobacco cessation, and compulsive behavioural habits.',
     items: ['Trigger mapping and craving-management strategies', 'Motivational interviewing and relapse-prevention planning', 'Individualized recovery goals with optional family support'],
+  },
+  remote: {
+    tag: 'Service 15',
+    title: 'Remote Counselling in Clinical Psychology',
+    body: 'Secure, structured online video sessions that give you confidential clinical support from the comfort of your home or workplace.',
+    items: ['One-on-one video consultations across India and abroad', 'Flexible scheduling for students and working professionals', 'Same confidentiality and evidence-based care as in-clinic visits'],
   },
 };
 

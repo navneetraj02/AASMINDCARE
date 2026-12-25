@@ -220,7 +220,7 @@ module.exports = async function handler(req, res) {
         If you need any help or entered an incorrect UTR number, reply to this email or contact us at
         <a href="mailto:aasmindcare@gmail.com" style="color:#6344cc;font-weight:600;">aasmindcare@gmail.com</a>.
       </p>
-      <p style="font-size:12px;color:#7e759e;margin:16px 0 0;">&copy; 2026 Aas Mind Care &middot; Dr. Sukhpreet Kaur, Clinical Psychologist</p>
+      <p style="font-size:12px;color:#7e759e;margin:16px 0 0;">&copy; 2026 Aas Mind Care &middot; Dr. Sukhpreet Kaur, Consultant Psychologist</p>
     </div>
   `;
 

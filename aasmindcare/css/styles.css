@@ -386,7 +386,7 @@ button, input, textarea {
 .nav-bar {
   position: relative;
   overflow: hidden;
-  max-width: 1120px;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -424,13 +424,13 @@ button, input, textarea {
 }
 
 .nav-links {
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav-links a {
-  padding: 7px 13px;
+  padding: 7px 10px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-heading);
   transition: background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
@@ -1609,8 +1609,13 @@ button, input, textarea {
   transition: background 0.2s ease;
 }
 
-.cal-nav-btn:hover {
+.cal-nav-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.36);
+}
+
+.cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .cal-weekdays,
