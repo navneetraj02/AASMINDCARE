@@ -12,18 +12,17 @@ Built as a fast, zero-build static website using HTML, CSS, JavaScript, and Thre
   1. Anxiety Treatment
   2. PTSD / Trauma Treatment
   3. Children & Play Therapy
-  4. Corporate Psychology
+  4. Corporate Psychological Services
   5. Couple Therapy
   6. Marriage Counselling
   7. Phobias
   8. Stress Management
   9. Teen Counselling
   10. Career Counselling
-  11. Counselling in Consultant Psychology
-  12. OCD Treatment
-  13. Depression Counselling
-  14. Addiction Treatment
-  15. Remote Counselling in Clinical Psychology
+  11. OCD Treatment
+  12. Depression Counselling
+  13. Addiction Treatment
+  14. Remote Counselling in Clinical Psychology
 - **Mental Health Self-Checks Modal** — Quick Mood Check, Anxiety (GAD-2), Low Mood (PHQ-2), and Burnout reflection tabs with clear non-diagnostic disclaimers.
 - **Booking Calendar (`#book`)** — Interactive monthly calendar, time-slot picker, online/in-clinic session toggle, and confirmation request modal.
 - **Career & Internships (`#career`)** — Internship application form (Full Name, Last Qualification, Duration of Internship, City, Mobile Number).
