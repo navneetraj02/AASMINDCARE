@@ -48,8 +48,8 @@ module.exports = async function handler(req, res) {
   const {
     refId,
     type = 'appointment',
-    item = 'Single Consultation',
-    amount = '999',
+    item = 'Appointment Booking',
+    amount = '99',
     date = '',
     time = '',
     mode = '',

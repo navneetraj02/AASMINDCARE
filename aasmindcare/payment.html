@@ -298,10 +298,10 @@
 
           <div class="order-box">
             <div class="order-row"><span>Reference ID</span><strong id="ordRef">AMC-...</strong></div>
-            <div class="order-row"><span>Selected Item</span><strong id="ordItem">Single Consultation</strong></div>
+            <div class="order-row"><span>Selected Item</span><strong id="ordItem">Appointment Booking</strong></div>
             <div class="order-row" id="ordScheduleRow"><span>Date &amp; Time</span><strong id="ordSchedule">-</strong></div>
             <div class="order-row" id="ordModeRow"><span>Mode</span><strong id="ordMode">-</strong></div>
-            <div class="order-row order-total"><span>Amount Payable</span><strong id="ordAmount">&#8377;999</strong></div>
+            <div class="order-row order-total"><span>Amount Payable</span><strong id="ordAmount">&#8377;99</strong></div>
           </div>
 
           <div class="qr-panel">
@@ -447,8 +447,8 @@
     const order = {
       refId,
       type: params.get('type') || 'appointment',
-      item: params.get('item') || 'Single Consultation',
-      amount: (params.get('amount') || '999').replace(/[^0-9]/g, '') || '999',
+      item: params.get('item') || 'Appointment Booking',
+      amount: (params.get('amount') || '99').replace(/[^0-9]/g, '') || '99',
       date: params.get('date') || '',
       time: params.get('time') || '',
       mode: params.get('mode') || '',
