@@ -163,6 +163,7 @@ module.exports = async function handler(req, res) {
     payload.mode ? ['Session Mode', payload.mode] : null,
     payload.duration ? ['Duration', payload.duration] : null,
     ['UTR / Transaction ID', payload.utr],
+    payload.termsAgreed ? ['Terms & Conditions', `Agreed (${payload.termsAgreedAt || 'confirmed at booking'})`] : null,
   ]
     .filter(Boolean)
     .map(

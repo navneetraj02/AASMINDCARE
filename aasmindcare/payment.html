@@ -231,6 +231,71 @@
       color: #8c2444;
     }
 
+    /* Terms & Conditions Checkbox + Link + Modal */
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f6f2ff;
+      border: 1px solid rgba(138, 110, 230, 0.28);
+      font-size: 0.80rem;
+      line-height: 1.45;
+      color: var(--ink-heading);
+    }
+    .terms-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--purple-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .terms-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--purple-700);
+      font-weight: 700;
+      font-size: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .terms-link:hover {
+      color: var(--ink-primary);
+    }
+    .terms-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+    .terms-list li {
+      position: relative;
+      padding: 11px 14px 11px 36px;
+      border-radius: 12px;
+      background: #f8f5ff;
+      border: 1px solid rgba(138, 110, 230, 0.22);
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+    .terms-list li::before {
+      content: '☐';
+      position: absolute;
+      left: 13px;
+      top: 10px;
+      font-size: 1rem;
+      color: var(--purple-700);
+      font-weight: 700;
+    }
+    #paySubmitBtn:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     @media (max-width: 900px) {
       .pay-grid { grid-template-columns: 1fr; }
     }
@@ -403,7 +468,16 @@
               <strong>Important:</strong> Submitting this form does <em>not</em> instantly confirm your appointment. You will receive a <strong>Pending Verification</strong> email first, and your final confirmation email will be sent only after we verify the payment in our bank/UPI app.
             </div>
 
-            <button type="submit" class="btn btn-primary" id="paySubmitBtn" style="width:100%;">
+            <label class="terms-row" for="termsCheckbox">
+              <input type="checkbox" id="termsCheckbox" required />
+              <span>
+                I have read and I agree to the
+                <button type="button" class="terms-link" id="openTermsBtn">Terms &amp; Conditions</button>
+                for counselling / therapy and payment.
+              </span>
+            </label>
+
+            <button type="submit" class="btn btn-primary" id="paySubmitBtn" style="width:100%;" disabled>
               Submit Payment Details for Verification
             </button>
 
@@ -431,6 +505,25 @@
       </div>
     </div>
   </main>
+
+  <!-- Terms & Conditions Modal -->
+  <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="modal-card" style="max-width:560px;">
+      <button type="button" class="modal-close" id="closeTermsBtn" aria-label="Close Terms and Conditions">&times;</button>
+      <span class="section-eyebrow">Please Read Carefully</span>
+      <h3 id="termsModalTitle">Terms &amp; Conditions</h3>
+      <ul class="terms-list">
+        <li>I agree to take counselling / therapy. No guarantee of cure in one session is given. Fees are <strong>non-refundable</strong>.</li>
+        <li>I can reschedule <strong>only once</strong>, 24 hours before, and must take it within <strong>15 days</strong>, otherwise appointment will be cancelled automatically.</li>
+        <li>My information will remain <strong>confidential</strong>, except risk of harm to self/others or as required by law.</li>
+        <li>I understand psychologist does not prescribe medicine and I will not record the session.</li>
+        <li>I have read and I agree.</li>
+      </ul>
+      <button type="button" class="btn btn-primary" id="agreeTermsBtn" style="width:100%;">
+        I Agree to These Terms &amp; Conditions
+      </button>
+    </div>
+  </div>
 
   <script src="./js/sparkles.js" defer></script>
   <script>
@@ -547,14 +640,52 @@
     const submitBtn = document.getElementById('paySubmitBtn');
     const statusBox = document.getElementById('payStatus');
 
+    // Terms & Conditions modal + gating Submit button
+    const termsCheckbox = document.getElementById('termsCheckbox');
+    const termsModal = document.getElementById('termsModal');
+    const openTermsBtn = document.getElementById('openTermsBtn');
+    const closeTermsBtn = document.getElementById('closeTermsBtn');
+    const agreeTermsBtn = document.getElementById('agreeTermsBtn');
+
+    function syncSubmitEnabled() {
+      submitBtn.disabled = !termsCheckbox.checked;
+    }
+
+    openTermsBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      termsModal?.classList.add('open');
+    });
+    closeTermsBtn?.addEventListener('click', () => termsModal?.classList.remove('open'));
+    termsModal?.addEventListener('click', (e) => {
+      if (e.target === termsModal) termsModal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') termsModal?.classList.remove('open');
+    });
+    agreeTermsBtn?.addEventListener('click', () => {
+      termsCheckbox.checked = true;
+      syncSubmitEnabled();
+      termsModal?.classList.remove('open');
+    });
+    termsCheckbox?.addEventListener('change', syncSubmitEnabled);
+    syncSubmitEnabled();
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!termsCheckbox.checked) {
+        statusBox.className = 'pay-status show error';
+        statusBox.textContent = 'Please read and agree to the Terms & Conditions before submitting.';
+        return;
+      }
       statusBox.className = 'pay-status';
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting for verification...';
 
       const payload = {
         ...order,
+        termsAgreed: true,
+        termsAgreedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
         name: document.getElementById('payName').value.trim(),
         email: document.getElementById('payEmail').value.trim(),
         phone: document.getElementById('payPhone').value.trim(),
@@ -585,7 +716,7 @@
       } catch (err) {
         statusBox.className = 'pay-status show error';
         statusBox.textContent = err.message || 'Submission failed. Please try again or email aasmindcare@gmail.com.';
-        submitBtn.disabled = false;
+        submitBtn.disabled = !termsCheckbox.checked;
         submitBtn.textContent = 'Submit Payment Details for Verification';
       }
     });

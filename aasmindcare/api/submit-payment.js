@@ -62,6 +62,8 @@ module.exports = async function handler(req, res) {
     paymentMethod = 'UPI / QR Code',
     utr = '',
     notes = '',
+    termsAgreed = false,
+    termsAgreedAt = '',
     screenshot = null,
   } = body;
 
@@ -76,6 +78,12 @@ module.exports = async function handler(req, res) {
   if (!cleanName || !cleanEmail || !cleanPhone || !cleanUtr) {
     return res.status(400).json({
       error: 'Please fill in Name, Email, Phone Number, and UTR / Transaction Reference ID.',
+    });
+  }
+
+  if (termsAgreed !== true) {
+    return res.status(400).json({
+      error: 'Please read and agree to the Terms & Conditions before submitting.',
     });
   }
 
@@ -121,6 +129,8 @@ module.exports = async function handler(req, res) {
     duration: String(duration).trim(),
     utr: cleanUtr,
     paymentMethod: String(paymentMethod).trim(),
+    termsAgreed: true,
+    termsAgreedAt: String(termsAgreedAt || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })).trim(),
     exp,
   };
 
@@ -142,6 +152,7 @@ module.exports = async function handler(req, res) {
     city ? ['City', city] : null,
     ['Payment Method', paymentMethod],
     ['UTR / Transaction ID', cleanUtr],
+    ['Terms & Conditions', `Agreed (${tokenPayload.termsAgreedAt})`],
     notes ? ['Notes', notes] : null,
   ].filter(Boolean);
 
