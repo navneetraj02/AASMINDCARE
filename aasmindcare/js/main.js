@@ -669,9 +669,9 @@ const servicesData = {
   },
   remote: {
     tag: 'Service 14',
-    title: 'Remote Counselling in Clinical Psychology',
-    body: 'Secure, structured online video sessions that give you confidential clinical support from the comfort of your home or workplace.',
-    items: ['One-on-one video consultations across India and abroad', 'Flexible scheduling for students and working professionals', 'Same confidentiality and evidence-based care as in-clinic visits'],
+    title: 'Internship in Clinical and Counseling Psychology',
+    body: 'Supervised clinical and counseling psychology internships designed for students seeking practical exposure, case formulation, and mentorship.',
+    items: ['Guided training in intake interviewing and case history', 'Exposure to evidence-based clinical and counseling frameworks', 'Completion certificate with online & in-clinic tracks'],
   },
 };
 
