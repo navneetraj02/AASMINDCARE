@@ -2238,28 +2238,6 @@ textarea.form-input {
 }
 
 @media (max-width: 820px) {
-  .nav-links,
-  .nav-actions {
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .nav-actions .btn-primary {
-    display: inline-flex;
-    padding: 7px 11px;
-    font-size: 0.72rem;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-  .brand {
-    font-size: 0.94rem;
-    gap: 7px;
-  }
-  .mobile-menu-btn {
-    display: inline-flex;
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-  }
   .hero-stage {
     min-height: 360px;
   }
@@ -2270,6 +2248,59 @@ textarea.form-input {
   .floating-badge.apple-glass {
     font-size: 0.76rem;
     padding: 7px 12px 7px 8px;
+  }
+}
+
+/* Mobile-only navbar: Logo (left) + Book Appointment button + 3-line menu (right) */
+@media (max-width: 767px) {
+  .site-header {
+    padding: 10px 12px 0;
+  }
+  .nav-bar {
+    padding: 7px 9px 7px 11px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-links {
+    display: none;
+  }
+  .brand {
+    font-size: 0.88rem;
+    gap: 6px;
+    min-width: 0;
+    flex-shrink: 1;
+    white-space: nowrap;
+  }
+  .brand-icon-wrap {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .nav-actions .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    font-size: 0.72rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 }
 
