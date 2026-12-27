@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
     refId,
     type = 'appointment',
     item = 'Appointment Booking',
-    amount = '99',
+    amount = '999',
     date = '',
     time = '',
     mode = '',

@@ -2239,11 +2239,26 @@ textarea.form-input {
 
 @media (max-width: 820px) {
   .nav-links,
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
   .nav-actions .btn-primary {
-    display: none;
+    display: inline-flex;
+    padding: 7px 11px;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .brand {
+    font-size: 0.94rem;
+    gap: 7px;
   }
   .mobile-menu-btn {
     display: inline-flex;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
   }
   .hero-stage {
     min-height: 360px;

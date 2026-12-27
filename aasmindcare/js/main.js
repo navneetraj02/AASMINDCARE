@@ -491,9 +491,9 @@ document.getElementById('bookingConfirmForm')?.addEventListener('submit', (e) =>
   const email = document.getElementById('patientEmail').value.trim();
   const phone = document.getElementById('patientPhone').value.trim();
 
-  const rawPkg = selectedPackage || 'Appointment Booking (₹99)';
+  const rawPkg = selectedPackage || 'Appointment Booking (₹999)';
   const priceMatch = rawPkg.replace(/,/g, '').match(/₹\s*(\d+)/);
-  const amount = priceMatch ? priceMatch[1] : '99';
+  const amount = priceMatch ? priceMatch[1] : '999';
   const itemLabel = rawPkg.replace(/\s*\(₹[^)]*\)\s*/, '').trim() || 'Appointment Booking';
   const isAssessment = /assessment|3-in-1/i.test(rawPkg);
   const isTherapyPkg = /essential|advanced|complete care/i.test(rawPkg);
