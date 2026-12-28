@@ -2254,7 +2254,7 @@ textarea.form-input {
   }
 }
 
-/* Mobile-only navbar: Logo (left) + Book Appointment button + 3-line menu (right) */
+/* Mobile-only navbar: Logo (left) + Book Session button + 3-line menu (right) */
 @media (max-width: 767px) {
   .site-header {
     padding: 10px 12px 0;

@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://aasmindcare.com/assets/aas-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/styles.css" />
   <style>
     .lib-hero {
@@ -71,7 +71,7 @@
     /* Row 1: Compact Icon Tiles for Games */
     .icon-shelf-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 18px;
     }
     .game-icon-tile {
@@ -421,34 +421,412 @@
       animation: modalPop 0.3s ease;
     }
 
-    /* Game 6: Color Sequence */
-    .color-pads {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 18px;
+    /* 3D Open-Book Reader Modal */
+    .popup-card.is-book-reader {
+      max-width: 980px;
+      width: 100%;
+      padding: 22px 24px 20px;
+      background: linear-gradient(160deg, rgba(252, 250, 255, 0.98) 0%, rgba(238, 231, 255, 0.97) 100%);
+      animation: bookModalOpen 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .color-pad {
-      height: 82px; border-radius: 18px; border: 2px solid rgba(255,255,255,0.85);
-      cursor: pointer; transition: transform 0.16s ease, filter 0.16s ease;
-      box-shadow: 0 12px 24px -10px rgba(80, 56, 160, 0.28);
+    @keyframes bookModalOpen {
+      0% { opacity: 0; transform: perspective(1400px) rotateX(8deg) scale(0.92) translateY(18px); }
+      100% { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale(1) translateY(0); }
     }
-    .color-pad.glow { transform: scale(1.05); filter: brightness(1.22); }
-
-    /* Book Reader Typography */
-    .reader-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .book-reader-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-right: 44px;
+    }
+    .book-reader-title-wrap h3 {
+      margin: 4px 0 2px;
+      font-size: 1.28rem;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+    .book-reader-meta {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .book-reader-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .book-sound-toggle {
+      font-size: 0.75rem;
+      color: var(--ink-heading);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(154, 138, 224, 0.28);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+    .reader-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0 10px;
+    }
     .chap-pill {
-      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      border: 1px solid rgba(154,138,224,0.34); background: #ffffff; color: var(--ink-heading); cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(154, 138, 224, 0.34);
+      background: #ffffff;
+      color: var(--ink-heading);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
-    .chap-pill.active { background: linear-gradient(135deg, #9a7ef0, #704fd8); color: #ffffff; border-color: transparent; }
-    .reader-body {
-      background: #ffffff; border-radius: 18px; padding: 20px 22px;
-      border: 1px solid rgba(164, 148, 226, 0.24);
-      font-size: 0.94rem; line-height: 1.76; color: var(--ink-body);
+    .chap-pill:hover {
+      transform: translateY(-1px);
+      background: #f5f0ff;
     }
-    .reader-body h4 { color: var(--ink-primary); margin-bottom: 8px; font-size: 1.04rem; }
-    .reader-tip {
-      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
-      background: #f3eeff; color: var(--ink-heading); font-size: 0.86rem; font-weight: 600;
+    .chap-pill.visited:not(.active) {
+      border-color: rgba(112, 79, 216, 0.42);
+      background: #f4eeff;
     }
+    .chap-pill.active {
+      background: linear-gradient(135deg, #9a7ef0, #704fd8);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px -6px rgba(112, 79, 216, 0.65);
+    }
+    .book-progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(154, 138, 224, 0.22);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .book-progress-fill {
+      height: 100%;
+      width: 20%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9f84f2, #6d4cd4);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Outer Hardcover Frame + 3D Stage */
+    .book-scene {
+      perspective: 1900px;
+      position: relative;
+    }
+    .book-cover-frame {
+      position: relative;
+      padding: 10px 12px 12px;
+      border-radius: 16px;
+      background: var(--bk-cover-grad, linear-gradient(155deg, #5d44b8, #9c82ee));
+      box-shadow:
+        0 24px 48px -20px rgba(42, 26, 98, 0.44),
+        0 2px 0 rgba(255, 255, 255, 0.45) inset;
+      transition: transform 0.35s ease;
+    }
+    .book-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fdfaf5;
+      border-radius: 10px;
+      min-height: 470px;
+      box-shadow:
+        -4px 0 0 #ece5d8,
+        -7px 0 0 #f6f1e8,
+        4px 0 0 #ece5d8,
+        7px 0 0 #f6f1e8,
+        0 10px 26px -14px rgba(34, 20, 74, 0.42);
+      transform-style: preserve-3d;
+      overflow: visible;
+    }
+    /* Central spine crease shadow */
+    .book-spread::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 44px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(60, 42, 92, 0) 0%, rgba(60, 42, 92, 0.08) 38%, rgba(44, 28, 76, 0.22) 50%, rgba(60, 42, 92, 0.08) 62%, rgba(60, 42, 92, 0) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .book-page {
+      position: relative;
+      padding: 26px 30px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #fffdf9 0%, #faf5ec 100%);
+      color: #2f2640;
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      min-width: 0;
+    }
+    .book-page.left-page {
+      border-radius: 10px 0 0 10px;
+      border-right: 1px solid rgba(110, 86, 152, 0.14);
+      padding-right: 34px;
+      background: linear-gradient(90deg, #faf5ec 0%, #fffdf9 88%, #f3ece1 100%);
+    }
+    .book-page.right-page {
+      border-radius: 0 10px 10px 0;
+      padding-left: 34px;
+      background: linear-gradient(90deg, #f3ece1 0%, #fffdf9 12%, #faf5ec 100%);
+    }
+    .bk-running-head {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8470ad;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bk-chap-heading {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #2c1e52;
+      margin: 0 0 14px;
+    }
+    .bk-prose p {
+      font-size: 0.89rem;
+      line-height: 1.72;
+      color: #3a304d;
+      margin: 0 0 12px;
+      text-align: left;
+    }
+    .bk-prose.has-dropcap p:first-child::first-letter {
+      float: left;
+      font-size: 2.8rem;
+      line-height: 0.82;
+      padding-right: 8px;
+      padding-top: 3px;
+      font-weight: 600;
+      color: var(--bk-accent, #6f4ed6);
+      font-family: 'Lora', Georgia, serif;
+    }
+    .bk-exercise-box {
+      margin: 10px 0 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(242, 236, 255, 0.72);
+      border: 1px solid rgba(132, 104, 212, 0.24);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .bk-exercise-box h5 {
+      margin: 0 0 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #5438a8;
+    }
+    .bk-exercise-box ol {
+      margin: 0;
+      padding-left: 17px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: #392c58;
+    }
+    .bk-tip-note {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--bk-accent, #6f4ed6);
+      background: #f8f4ff;
+      border-radius: 0 8px 8px 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #413266;
+    }
+    .bk-reflection {
+      font-style: italic;
+      font-size: 0.81rem;
+      line-height: 1.52;
+      color: #5f4f80;
+      margin: 4px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(130, 106, 186, 0.28);
+    }
+    .bk-page-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: #8b79ab;
+    }
+    .bk-ornament {
+      letter-spacing: 0.25em;
+      opacity: 0.65;
+    }
+
+    /* 3D Turning Page Leaf Overlay */
+    .book-flip-sheet {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transform-style: preserve-3d;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .book-flip-sheet.flip-next {
+      right: 0;
+      transform-origin: left center;
+      animation: pageTurnNext 0.86s cubic-bezier(0.32, 0.08, 0.22, 1) forwards;
+    }
+    .book-flip-sheet.flip-prev {
+      left: 0;
+      transform-origin: right center;
+      animation: pageTurnPrev 0.86s cubic-bezier(0.32, 0.08, 0.22, 1) forwards;
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 12px 30px -10px rgba(34, 20, 74, 0.35);
+    }
+    .flip-face .book-page {
+      height: 100%;
+      overflow: hidden;
+    }
+    .flip-face.back-face {
+      transform: rotateY(180deg);
+      border-radius: 10px 0 0 10px;
+    }
+    .book-flip-sheet.flip-prev .flip-face {
+      border-radius: 10px 0 0 10px;
+    }
+    .book-flip-sheet.flip-prev .flip-face.back-face {
+      border-radius: 0 10px 10px 0;
+    }
+    /* Moving shadow sheen across flipping paper */
+    .flip-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(36, 22, 72, 0.14), rgba(255, 255, 255, 0.18) 38%, rgba(36, 22, 72, 0.08) 100%);
+    }
+    @keyframes pageTurnNext {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { transform: rotateY(-88deg); filter: brightness(0.95); }
+      100% { transform: rotateY(-180deg); filter: brightness(1); }
+    }
+    @keyframes pageTurnPrev {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { transform: rotateY(88deg); filter: brightness(0.95); }
+      100% { transform: rotateY(180deg); filter: brightness(1); }
+    }
+    /* Subtle initial opening reveal on spread when book opens */
+    .book-spread.is-opening {
+      animation: spreadOpenUnfold 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes spreadOpenUnfold {
+      0% { transform: perspective(1600px) rotateY(-16deg) scale(0.95); opacity: 0.4; }
+      100% { transform: perspective(1600px) rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    /* Bottom Navigation Controls under Open Book */
+    .book-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .book-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(132, 106, 220, 0.34);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .book-nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #f5f0ff;
+      box-shadow: 0 8px 18px -10px rgba(96, 68, 198, 0.36);
+    }
+    .book-nav-btn.primary {
+      background: linear-gradient(135deg, #9a7ef0, #704fd8);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .book-nav-btn.primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #8b6ce8, #6342cc);
+    }
+    .book-nav-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .book-nav-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    .book-complete-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #f3edff, #e7f0ff);
+      border: 1px solid rgba(126, 98, 224, 0.28);
+      color: #462f92;
+      font-size: 0.81rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+    .book-complete-banner.show { display: block; animation: modalPop 0.3s ease; }
+
+    /* Mobile Single-Page Turn Fallback */
+    @keyframes mobilePageNext {
+      0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+      45% { transform: perspective(1200px) rotateY(-24deg) scale(0.97); opacity: 0.45; }
+      55% { transform: perspective(1200px) rotateY(24deg) scale(0.97); opacity: 0.45; }
+      100% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+    }
+    @keyframes mobilePagePrev {
+      0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+      45% { transform: perspective(1200px) rotateY(24deg) scale(0.97); opacity: 0.45; }
+      55% { transform: perspective(1200px) rotateY(-24deg) scale(0.97); opacity: 0.45; }
+      100% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+    }
+    .book-spread.mobile-flip-next { animation: mobilePageNext 0.56s ease; }
+    .book-spread.mobile-flip-prev { animation: mobilePagePrev 0.56s ease; }
 
     /* Row 3: Retro Pastel Cassette Tape Music Shelf */
     .cassette-shelf-grid {
@@ -643,11 +1021,49 @@
     }
 
     @media (max-width: 980px) {
-      .icon-shelf-grid, .book-shelf-grid { grid-template-columns: repeat(3, 1fr); }
+      .icon-shelf-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .icon-shelf-grid .game-icon-tile {
+        width: calc(33.33% - 14px);
+        min-width: 112px;
+      }
+      .book-shelf-grid { grid-template-columns: repeat(3, 1fr); }
       .cassette-shelf-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 760px) {
+      .popup-card.is-book-reader { padding: 18px 14px 16px; border-radius: 22px; }
+      .book-cover-frame { padding: 6px 7px 8px; border-radius: 12px; }
+      .book-spread {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        box-shadow: 0 8px 20px -12px rgba(34, 20, 74, 0.35);
+      }
+      .book-spread::after { display: none; }
+      .book-page { padding: 18px 18px 14px; }
+      .book-page.left-page {
+        border-right: none;
+        border-bottom: 1px dashed rgba(130, 106, 186, 0.25);
+        border-radius: 10px 10px 0 0;
+        padding-right: 18px;
+      }
+      .book-page.right-page {
+        border-radius: 0 0 10px 10px;
+        padding-left: 18px;
+        padding-top: 14px;
+      }
+      .book-flip-sheet { display: none !important; }
+      .bk-chap-heading { font-size: 1.16rem; }
+      .bk-prose p { font-size: 0.87rem; line-height: 1.68; }
+      .book-nav-bar { justify-content: space-between; }
+      .book-nav-status { width: 100%; order: -1; }
+      .book-nav-btn { flex: 1; justify-content: center; padding: 9px 10px; font-size: 0.78rem; }
+    }
     @media (max-width: 560px) {
-      .icon-shelf-grid, .book-shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .icon-shelf-grid .game-icon-tile { width: calc(50% - 10px); min-width: 0; }
+      .book-shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
       .library-shelf { padding: 20px 14px 26px; }
       .book-cover-btn { height: 156px; }
     }
@@ -674,7 +1090,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="./index.html#book" class="btn btn-primary btn-sm">Book Appointment</a>
+        <a href="./index.html#book" class="btn btn-primary btn-sm">Book Session</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7" />
@@ -692,7 +1108,7 @@
       <a href="./index.html#doctor">Dr. Sukhpreet</a>
       <a href="./games.html">Games &amp; Library</a>
       <a href="./index.html#contact">Contact</a>
-      <a href="./index.html#book" class="btn btn-primary btn-sm" style="margin-top:6px;">Book Appointment</a>
+      <a href="./index.html#book" class="btn btn-primary btn-sm" style="margin-top:6px;">Book Session</a>
     </div>
   </header>
 
@@ -715,35 +1131,30 @@
       </div>
       <div class="library-shelf">
         <div class="icon-shelf-grid">
-          <button type="button" class="game-icon-tile" data-game="bubbles">
-            <div class="app-icon-box">🫧</div>
-            <strong>Soap Bubbles</strong>
-            <span class="sub">Pop &amp; unwind</span>
-          </button>
           <button type="button" class="game-icon-tile" data-game="breathing">
             <div class="app-icon-box">🫁</div>
             <strong>Box Breathing</strong>
             <span class="sub">4-4-4-4 calm</span>
-          </button>
-          <button type="button" class="game-icon-tile" data-game="memory">
-            <div class="app-icon-box">🧩</div>
-            <strong>Memory Match</strong>
-            <span class="sub">Gentle focus</span>
           </button>
           <button type="button" class="game-icon-tile" data-game="grounding">
             <div class="app-icon-box">🌿</div>
             <strong>5-4-3-2-1 Calm</strong>
             <span class="sub">Grounding</span>
           </button>
+          <button type="button" class="game-icon-tile" data-game="bubbles">
+            <div class="app-icon-box">🫧</div>
+            <strong>Soap Bubbles</strong>
+            <span class="sub">Pop &amp; unwind</span>
+          </button>
+          <button type="button" class="game-icon-tile" data-game="memory">
+            <div class="app-icon-box">🧩</div>
+            <strong>Memory Match</strong>
+            <span class="sub">Gentle focus</span>
+          </button>
           <button type="button" class="game-icon-tile" data-game="gratitude">
             <div class="app-icon-box">✨</div>
             <strong>Gratitude Jar</strong>
             <span class="sub">Daily joy note</span>
-          </button>
-          <button type="button" class="game-icon-tile" data-game="colorflow">
-            <div class="app-icon-box">🎨</div>
-            <strong>Color Flow</strong>
-            <span class="sub">Soft pattern</span>
           </button>
         </div>
         <div class="shelf-ledge" aria-hidden="true"></div>
@@ -1039,6 +1450,7 @@
   </div>
 
   <script src="./js/sparkles.js" defer></script>
+  <script src="./js/books-data.js"></script>
   <script>
     // Mobile menu
     document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
@@ -1046,17 +1458,21 @@
     });
 
     const popup = document.getElementById('libPopup');
+    const popupCard = popup.querySelector('.popup-card');
     const content = document.getElementById('popupContent');
     let cleanupFn = null;
 
-    function openPopup(html, onMount) {
+    function openPopup(html, onMount, extraClass) {
       if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      popupCard.classList.remove('is-book-reader');
+      if (extraClass) popupCard.classList.add(extraClass);
       content.innerHTML = html;
       popup.classList.add('open');
       if (onMount) cleanupFn = onMount(content) || null;
     }
     function closePopup() {
       popup.classList.remove('open');
+      popupCard.classList.remove('is-book-reader');
       if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       content.innerHTML = '';
     }
@@ -1321,124 +1737,259 @@
           });
         });
       },
+    };
 
-      colorflow() {
-        openPopup(`
-          <span class="section-eyebrow">Mindful Attention</span>
-          <h3 style="margin-top:6px;">Calm Color Flow</h3>
-          <p style="font-size:0.88rem;color:var(--ink-muted);">Watch the soft lavender sequence glow, then tap it back calmly. Round: <strong id="cfRound">1</strong></p>
-          <div class="color-pads">
-            <button class="color-pad" data-p="0" style="background:linear-gradient(135deg,#d8c4ff,#9d7ef0);"></button>
-            <button class="color-pad" data-p="1" style="background:linear-gradient(135deg,#bdd8ff,#7ea2f2);"></button>
-            <button class="color-pad" data-p="2" style="background:linear-gradient(135deg,#f4c2f6,#c87ce0);"></button>
-            <button class="color-pad" data-p="3" style="background:linear-gradient(135deg,#c7f0ea,#7cc5c6);"></button>
+    // Soft Web Audio paper page-turn sound
+    function playPageTurnSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const duration = 0.24;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.45;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1100, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2400, ctx.currentTime + duration * 0.7);
+        filter.Q.value = 0.9;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+        noise.stop(ctx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    // 3D OPEN-BOOK READER (6 Books × 5 Long Chapters with Page-Turning Animation)
+    const books = window.AAS_BOOKS || {};
+
+    function renderLeftPageHTML(b, ch, idx) {
+      const leftPg = idx * 2 + 1;
+      const paras = ch.leftParagraphs.map((p) => `<p>${p}</p>`).join('');
+      return `
+        <div class="book-page left-page">
+          <div>
+            <div class="bk-running-head">
+              <span>${b.title}</span>
+              <span>${ch.num} &middot; ${ch.readTime}</span>
+            </div>
+            <h4 class="bk-chap-heading">${ch.title}</h4>
+            <div class="bk-prose has-dropcap">${paras}</div>
           </div>
-          <button type="button" class="btn btn-primary" style="width:100%;" id="cfStart">Start Gentle Sequence</button>
-        `, (root) => {
-          const pads = Array.from(root.querySelectorAll('.color-pad'));
-          const roundEl = root.querySelector('#cfRound');
-          const startBtn = root.querySelector('#cfStart');
-          let seq = [], userIdx = 0, playing = false;
-          function flash(i) {
-            pads[i].classList.add('glow');
-            setTimeout(() => pads[i].classList.remove('glow'), 420);
-          }
-          function nextRound() {
-            playing = true; userIdx = 0;
-            seq.push(Math.floor(Math.random() * 4));
-            roundEl.textContent = seq.length;
-            seq.forEach((p, idx) => setTimeout(() => flash(p), 500 + idx * 620));
-            setTimeout(() => { playing = false; }, 500 + seq.length * 620);
-          }
-          startBtn.addEventListener('click', () => { seq = []; nextRound(); });
-          pads.forEach((pad, idx) => {
-            pad.addEventListener('click', () => {
-              if (playing || !seq.length) return;
-              flash(idx);
-              if (idx === seq[userIdx]) {
-                userIdx++;
-                if (userIdx === seq.length) setTimeout(nextRound, 650);
-              } else {
-                startBtn.textContent = `Nice try! Restart (Reached ${seq.length})`;
-                seq = [];
-              }
-            });
-          });
-        });
-      },
-    };
+          <div class="bk-page-footer">
+            <span>Page ${leftPg}</span>
+            <span class="bk-ornament">&middot; &bull; &middot;</span>
+          </div>
+        </div>
+      `;
+    }
 
-    // BOOKS DEFINITIONS (Readable In-Page Chapters!)
-    const books = {
-      calm: {
-        title: 'The Calm Within', tag: 'Anxiety & Nervous System Guide',
-        chapters: [
-          { name: 'Ch 1 · Understanding Worry', text: 'Anxiety is not a flaw in your character. It is an overprotective alarm system trying to keep you safe. When your brain senses uncertainty, it speeds up breathing and heart rate to prepare for action. Naming the feeling ("My mind is sounding an alarm right now") gives you space between yourself and the fear.', tip: 'Try exhaling a little longer than you inhale (4s in, 6s out) to help your body settle.' },
-          { name: 'Ch 2 · Stopping Spirals', text: 'Most anxious spirals live in imagined futures. Write down the worry on paper and ask two simple questions: "Is this happening right this second?" and "What is one small step I can actually take today?"', tip: 'Set aside 10 minutes each afternoon as worry time so racing thoughts do not take over your evening.' },
-        ],
-      },
-      cbt: {
-        title: 'Untangling Overthinking', tag: 'Practical CBT Workbook',
-        chapters: [
-          { name: 'Ch 1 · Thoughts Are Not Facts', text: 'Cognitive Behavioral Therapy (CBT) teaches a liberating truth: automatic thoughts are habits of perception, not guaranteed predictions. Learning to spot "all-or-nothing thinking" or "catastrophizing" helps you respond with calm realism rather than harsh self-criticism.', tip: 'Replace "I always mess this up" with "This moment feels hard, and I am still learning."' },
-          { name: 'Ch 2 · The 3-Column Check', text: 'Draw three columns: Situation, Automatic Thought, Balanced Perspective. Taking two minutes to write these down slows emotional reactivity and gives your prefrontal cortex room to guide you kindly.', tip: 'Ask yourself: What would I gently say to a close friend having this exact thought?' },
-        ],
-      },
-      burnout: {
-        title: 'Gentle Boundaries', tag: 'Rest & Burnout Recovery',
-        chapters: [
-          { name: 'Ch 1 · Spotting Quiet Burnout', text: 'Burnout rarely arrives overnight. It shows up as fatigue even after sleep, growing irritability, feeling disconnected from work you once cared about, and guilt whenever you try to rest.', tip: 'Rest is basic maintenance, not a prize you earn only after burning out.' },
-          { name: 'Ch 2 · Kind Ways to Say No', text: 'Boundaries protect your energy for the things that matter most. Short, polite clarity works best: "I appreciate you thinking of me, and I do not have the capacity to take this on this week."', tip: 'Block out 15 quiet, screen-free minutes every evening to let your focus reset.' },
-        ],
-      },
-      mindful: {
-        title: 'Present Mind', tag: 'Everyday Mindfulness Practices',
-        chapters: [
-          { name: 'Ch 1 · Micro-Moments of Calm', text: 'Mindfulness does not require sitting still for an hour. Simply feeling warm water on your hands, noticing the aroma of morning tea, or listening softly to ambient sounds brings your attention home to the present.', tip: 'Pick one daily routine (like brushing teeth) as your silent mindfulness anchor.' },
-          { name: 'Ch 2 · Watching Thoughts Float', text: 'Picture sitting beside a river while leaves float past. Each thought is just a leaf. You do not need to chase it or argue with it, just notice it moving on.', tip: 'Check in a few times a day to unclench your jaw and drop your shoulders.' },
-        ],
-      },
-      resilience: {
-        title: 'Emotional Resilience', tag: 'Navigating Heavy Seasons',
-        chapters: [
-          { name: 'Ch 1 · Bending Without Breaking', text: 'Resilience is not about pretending you don’t hurt. It is allowing difficult feelings to exist honestly while trusting your capacity to heal, adapt, and reach out for support when weight feels heavy.', tip: 'Name your emotion specifically: "lonely," "disappointed," or "exhausted" softens its edge.' },
-          { name: 'Ch 2 · Building Support Anchors', text: 'Humans are wired for co-regulation. Sharing a truthful moment with a trusted friend, family member, or consultant psychologist lightens emotional load dramatically.', tip: 'Healing happens faster when you no longer carry silence alone.' },
-        ],
-      },
-      compassion: {
-        title: 'Self-Compassion Notes', tag: 'Daily Self-Kindness Practice',
-        chapters: [
-          { name: 'Ch 1 · Silencing the Inner Critic', text: 'We often assume harshness keeps us motivated, yet research shows self-criticism increases shame and avoidance. Kindness actually fuels steadier growth and emotional courage.', tip: 'Place one hand softly over your heart when stressed and remind yourself: "I am doing my best."' },
-          { name: 'Ch 2 · Common Humanity', text: 'Rough days often convince us we are the only one struggling. Remembering that plenty of other people face doubt, grief, and stress replaces shame with perspective.', tip: 'Write yourself a quick three-line note the way you would message a close friend.' },
-        ],
-      },
-    };
+    function renderRightPageHTML(b, ch, idx) {
+      const rightPg = idx * 2 + 2;
+      const paras = ch.rightParagraphs.map((p) => `<p>${p}</p>`).join('');
+      const steps = ch.exerciseSteps.map((s) => `<li>${s}</li>`).join('');
+      return `
+        <div class="book-page right-page">
+          <div>
+            <div class="bk-running-head">
+              <span>${ch.short}</span>
+              <span>AAS Mind Care</span>
+            </div>
+            <div class="bk-prose">${paras}</div>
+            <div class="bk-exercise-box">
+              <h5>&#10022; ${ch.exerciseTitle}</h5>
+              <ol>${steps}</ol>
+            </div>
+            <div class="bk-tip-note"><strong>Practice Note:</strong> ${ch.tip}</div>
+            <p class="bk-reflection"><strong>Reflect:</strong> ${ch.reflection}</p>
+          </div>
+          <div class="bk-page-footer">
+            <span class="bk-ornament">&middot; &bull; &middot;</span>
+            <span>Page ${rightPg}</span>
+          </div>
+        </div>
+      `;
+    }
 
     function openBook(key) {
       const b = books[key];
-      if (!b) return;
+      if (!b || !b.chapters?.length) return;
+      const total = b.chapters.length;
+      const totalPages = total * 2;
+
       openPopup(`
-        <span class="section-eyebrow">${b.tag}</span>
-        <h3 style="margin-top:6px;">${b.title}</h3>
-        <div class="reader-chapters" id="bkChaps"></div>
-        <div class="reader-body" id="bkBody"></div>
+        <div class="book-reader-top">
+          <div class="book-reader-title-wrap">
+            <span class="section-eyebrow">${b.tag}</span>
+            <h3>${b.title}</h3>
+            <p class="book-reader-meta">${b.subtitle}</p>
+          </div>
+          <div class="book-reader-tools">
+            <label class="book-sound-toggle">
+              <input type="checkbox" id="bkSoundToggle" checked /> Page turn sound
+            </label>
+          </div>
+        </div>
+        <div class="reader-chapters" id="bkChaps" role="tablist" aria-label="Book chapters"></div>
+        <div class="book-progress-track" aria-hidden="true">
+          <div class="book-progress-fill" id="bkProgressFill"></div>
+        </div>
+        <div class="book-scene">
+          <div class="book-cover-frame" style="--bk-cover-grad:${b.coverGrad};--bk-accent:${b.accent};">
+            <div class="book-spread is-opening" id="bkSpread">
+              <div id="bkLeftSlot"></div>
+              <div id="bkRightSlot"></div>
+            </div>
+          </div>
+        </div>
+        <div class="book-nav-bar">
+          <button type="button" class="book-nav-btn" id="bkPrevBtn">&larr; Previous Chapter</button>
+          <div class="book-nav-status" id="bkStatus"></div>
+          <button type="button" class="book-nav-btn primary" id="bkNextBtn">Next Chapter &rarr;</button>
+        </div>
+        <div class="book-complete-banner" id="bkDoneBanner">
+          You&rsquo;ve read all ${total} chapters of <strong>${b.title}</strong> &#10024; Revisit any chapter anytime, or pick another book from the shelf.
+        </div>
       `, (root) => {
         const chapsEl = root.querySelector('#bkChaps');
-        const bodyEl = root.querySelector('#bkBody');
-        function renderChap(i) {
-          const c = b.chapters[i];
-          chapsEl.querySelectorAll('.chap-pill').forEach((p, idx) => p.classList.toggle('active', idx === i));
-          bodyEl.innerHTML = `<h4>${c.name}</h4><p>${c.text}</p><div class="reader-tip">💡 Practice Note: ${c.tip}</div>`;
+        const spreadEl = root.querySelector('#bkSpread');
+        const leftSlot = root.querySelector('#bkLeftSlot');
+        const rightSlot = root.querySelector('#bkRightSlot');
+        const prevBtn = root.querySelector('#bkPrevBtn');
+        const nextBtn = root.querySelector('#bkNextBtn');
+        const statusEl = root.querySelector('#bkStatus');
+        const progressEl = root.querySelector('#bkProgressFill');
+        const soundToggle = root.querySelector('#bkSoundToggle');
+        const doneBanner = root.querySelector('#bkDoneBanner');
+
+        let currentIdx = 0;
+        let isTurning = false;
+        let activeTimer = null;
+        const visited = new Set([0]);
+
+        function updateChrome(idx) {
+          chapsEl.querySelectorAll('.chap-pill').forEach((pill, pIdx) => {
+            pill.classList.toggle('active', pIdx === idx);
+            pill.classList.toggle('visited', visited.has(pIdx));
+            pill.setAttribute('aria-selected', pIdx === idx ? 'true' : 'false');
+          });
+          prevBtn.disabled = idx === 0;
+          nextBtn.disabled = idx === total - 1;
+          nextBtn.innerHTML = idx === total - 1 ? 'Completed &#10003;' : 'Next Chapter &rarr;';
+          const p1 = idx * 2 + 1;
+          const p2 = idx * 2 + 2;
+          statusEl.textContent = `Chapter ${idx + 1} of ${total}  ·  Pages ${p1}–${p2} of ${totalPages}`;
+          progressEl.style.width = `${((idx + 1) / total) * 100}%`;
+          doneBanner.classList.toggle('show', visited.size === total);
         }
+
+        function setSpreadInstant(idx) {
+          const ch = b.chapters[idx];
+          leftSlot.innerHTML = renderLeftPageHTML(b, ch, idx);
+          rightSlot.innerHTML = renderRightPageHTML(b, ch, idx);
+          leftSlot.firstElementChild.style.height = '100%';
+          rightSlot.firstElementChild.style.height = '100%';
+          currentIdx = idx;
+          visited.add(idx);
+          updateChrome(idx);
+        }
+
+        function turnToChapter(targetIdx) {
+          if (targetIdx < 0 || targetIdx >= total) return;
+          if (targetIdx === currentIdx || isTurning) return;
+          isTurning = true;
+
+          const dir = targetIdx > currentIdx ? 'next' : 'prev';
+          const fromCh = b.chapters[currentIdx];
+          const toCh = b.chapters[targetIdx];
+          const isMobile = window.innerWidth <= 760;
+
+          if (soundToggle?.checked) playPageTurnSound();
+
+          // Update chrome immediately so clicked chapter feels snappy
+          visited.add(targetIdx);
+          updateChrome(targetIdx);
+
+          if (isMobile) {
+            spreadEl.classList.remove('is-opening', 'mobile-flip-next', 'mobile-flip-prev');
+            void spreadEl.offsetWidth;
+            spreadEl.classList.add(dir === 'next' ? 'mobile-flip-next' : 'mobile-flip-prev');
+            activeTimer = setTimeout(() => {
+              setSpreadInstant(targetIdx);
+              isTurning = false;
+              popupCard.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 260);
+            return;
+          }
+
+          // Desktop 3D Turning Page Leaf
+          spreadEl.classList.remove('is-opening');
+          const leaf = document.createElement('div');
+          leaf.className = `book-flip-sheet ${dir === 'next' ? 'flip-next' : 'flip-prev'}`;
+
+          if (dir === 'next') {
+            // Underneath right side reveals destination right page immediately
+            rightSlot.innerHTML = renderRightPageHTML(b, toCh, targetIdx);
+            rightSlot.firstElementChild.style.height = '100%';
+            leaf.innerHTML = `
+              <div class="flip-face front-face">${renderRightPageHTML(b, fromCh, currentIdx)}</div>
+              <div class="flip-face back-face">${renderLeftPageHTML(b, toCh, targetIdx)}</div>
+            `;
+          } else {
+            // Underneath left side reveals destination left page immediately
+            leftSlot.innerHTML = renderLeftPageHTML(b, toCh, targetIdx);
+            leftSlot.firstElementChild.style.height = '100%';
+            leaf.innerHTML = `
+              <div class="flip-face front-face">${renderLeftPageHTML(b, fromCh, currentIdx)}</div>
+              <div class="flip-face back-face">${renderRightPageHTML(b, toCh, targetIdx)}</div>
+            `;
+          }
+
+          spreadEl.appendChild(leaf);
+
+          activeTimer = setTimeout(() => {
+            setSpreadInstant(targetIdx);
+            leaf.remove();
+            isTurning = false;
+          }, 860);
+        }
+
         b.chapters.forEach((c, idx) => {
           const btn = document.createElement('button');
+          btn.type = 'button';
           btn.className = 'chap-pill';
-          btn.textContent = c.name;
-          btn.addEventListener('click', () => renderChap(idx));
+          btn.setAttribute('role', 'tab');
+          btn.textContent = c.short;
+          btn.addEventListener('click', () => turnToChapter(idx));
           chapsEl.appendChild(btn);
         });
-        renderChap(0);
-      });
+
+        prevBtn.addEventListener('click', () => turnToChapter(currentIdx - 1));
+        nextBtn.addEventListener('click', () => turnToChapter(currentIdx + 1));
+
+        function onKey(e) {
+          if (e.key === 'ArrowRight') turnToChapter(currentIdx + 1);
+          if (e.key === 'ArrowLeft') turnToChapter(currentIdx - 1);
+        }
+        document.addEventListener('keydown', onKey);
+
+        setSpreadInstant(0);
+        return () => {
+          document.removeEventListener('keydown', onKey);
+          if (activeTimer) clearTimeout(activeTimer);
+        };
+      }, 'is-book-reader');
     }
 
     document.querySelectorAll('[data-game]').forEach((btn) => {
