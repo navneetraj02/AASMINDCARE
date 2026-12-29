@@ -785,3 +785,44 @@ document.querySelectorAll('[data-select-intern]').forEach((btn) => {
     showToast(`Selected ${btn.dataset.selectIntern} internship track.`);
   });
 });
+
+/* =====================================================================
+   13. MENTAL HEALTH BRAIN VIDEO — Muted Autoplay & Seamless Loop
+   ===================================================================== */
+(() => {
+  const video = document.getElementById('mentalBrainVideo');
+  if (!video) return;
+
+  const ensurePlaying = () => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
+    video.loop = true;
+    video.controls = false;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  };
+
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+  ensurePlaying();
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && video.paused) {
+      ensurePlaying();
+    }
+  });
+
+  // Fallback for strict mobile power-saver policies: start on first touch/click
+  ['touchstart', 'pointerdown'].forEach((evt) => {
+    window.addEventListener(
+      evt,
+      () => {
+        if (video.paused) ensurePlaying();
+      },
+      { once: true, passive: true }
+    );
+  });
+})();
