@@ -2130,6 +2130,76 @@ textarea.form-input {
   margin-bottom: 14px;
 }
 
+/* Expanded Doctor Bio Modal */
+.bio-modal-card {
+  max-width: 680px;
+}
+
+.bio-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(154, 138, 224, 0.22);
+}
+
+.bio-modal-head img {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 8px 18px -8px rgba(74, 54, 148, 0.28);
+}
+
+.bio-modal-head h3 {
+  margin-bottom: 2px;
+  padding-right: 28px;
+}
+
+.bio-modal-role {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--purple-600);
+}
+
+.bio-section-title {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin: 20px 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.bio-highlight-quote {
+  margin: 18px 0;
+  padding: 13px 16px;
+  border-left: 3px solid var(--purple-500);
+  border-radius: 0 12px 12px 0;
+  background: rgba(237, 230, 255, 0.65);
+  color: var(--ink-primary);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.bio-cta-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(154, 138, 224, 0.26);
+}
+
+.bio-cta-box p {
+  margin-bottom: 12px;
+  font-size: 0.89rem;
+}
+
 .mood-options {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
