@@ -1979,6 +1979,24 @@ button, input, textarea {
   border-radius: var(--radius-pill);
 }
 
+.contact-details-row .contact-ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(235, 229, 252, 0.65);
+  border: 1px solid rgba(154, 138, 224, 0.26);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-heading);
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.contact-details-row .contact-ig-link:hover {
+  background: rgba(235, 229, 252, 0.95);
+  transform: translateY(-1px);
+}
+
 .contact-form {
   display: grid;
   gap: 12px;
